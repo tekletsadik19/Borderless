@@ -1,5 +1,6 @@
 import 'package:borderless/src/features/auth/presentation/auth_options_screen.dart';
-import 'package:borderless/src/shared/widgets/empty_state.dart';
+import 'package:borderless/src/features/auth/presentation/login_screen.dart';
+import 'package:borderless/src/features/auth/presentation/signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,32 +21,24 @@ class AuthRoutes {
       name: optionsName,
       path: optionsPath,
       pageBuilder: (context, state) {
-        return CustomTransitionPage<void>(
-          key: state.pageKey,
+        return _authPage(
+          state: state,
           child: AuthOptionsScreen(
             onLoginPressed: () => context.goNamed(loginName),
             onSignUpPressed: () => context.goNamed(signupName),
           ),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(
-              opacity: CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeOutCubic,
-              ),
-              child: child,
-            );
-          },
         );
       },
     ),
     GoRoute(
       name: loginName,
       path: loginPath,
-      builder: (context, state) {
-        return const Scaffold(
-          body: EmptyState(
-            title: 'Log in',
-            message: 'Login flow route is ready.',
+      pageBuilder: (context, state) {
+        return _authPage(
+          state: state,
+          child: LoginScreen(
+            onBackPressed: () => context.goNamed(optionsName),
+            onSignUpPressed: () => context.goNamed(signupName),
           ),
         );
       },
@@ -53,14 +46,43 @@ class AuthRoutes {
     GoRoute(
       name: signupName,
       path: signupPath,
-      builder: (context, state) {
-        return const Scaffold(
-          body: EmptyState(
-            title: 'Sign up',
-            message: 'Signup flow route is ready.',
+      pageBuilder: (context, state) {
+        return _authPage(
+          state: state,
+          child: SignUpScreen(
+            onBackPressed: () => context.goNamed(optionsName),
+            onLoginPressed: () => context.goNamed(loginName),
           ),
         );
       },
     ),
   ];
+
+  static CustomTransitionPage<void> _authPage({
+    required GoRouterState state,
+    required Widget child,
+  }) {
+    return CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final curvedAnimation = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+
+        return FadeTransition(
+          opacity: curvedAnimation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.03),
+              end: Offset.zero,
+            ).animate(curvedAnimation),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
 }

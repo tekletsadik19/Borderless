@@ -35,7 +35,7 @@ class AppActionButton extends StatelessWidget {
     final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
       fontFamily: AppTheme.buttonFontFamily,
       fontSize: 16,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w900,
       letterSpacing: 0,
     );
 
