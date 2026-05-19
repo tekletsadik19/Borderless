@@ -1,4 +1,3 @@
-import 'package:borderless/src/features/auth/presentation/widgets/auth_language_selector.dart';
 import 'package:borderless/src/features/auth/presentation/widgets/auth_video_shell.dart';
 import 'package:borderless/src/shared/widgets/app_action_button.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +21,6 @@ class AuthOptionsScreen extends StatelessWidget {
     return AuthVideoShell(
       child: Stack(
         children: [
-          const Positioned(top: 16, right: 20, child: AuthLanguageSelector()),
           Positioned.fill(
             child: LayoutBuilder(
               builder: (context, constraints) {

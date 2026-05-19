@@ -2,6 +2,7 @@ import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:borderless/src/shared/widgets/app_form_field.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 Future<void> showAuthCountryPicker({
   required BuildContext context,
@@ -97,42 +98,51 @@ class _AuthCountryPickerSheetState extends State<AuthCountryPickerSheet> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height * 0.74;
-    const textStyle = TextStyle(
-      fontFamily: AppTheme.buttonFontFamily,
-      color: Colors.white,
-      fontWeight: FontWeight.w800,
-      fontSize: 16,
+    final textStyle = AppTheme.outfit(
+      TextStyle(
+        color: Colors.white,
+        fontWeight: FontWeight.w500,
+        fontSize: 16.sp,
+      ),
     );
 
     return ClipRRect(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      child: ColoredBox(
-        color: const Color(0xFF102D42),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF3F8DBD), Color(0xFF2F77A8), Color(0xFF245F8A)],
+            stops: [0, 0.55, 1],
+          ),
+        ),
         child: SizedBox(
           height: height,
           child: Column(
             children: [
-              const SizedBox(height: 10),
+              SizedBox(height: 10.h),
               Container(
-                width: 44,
-                height: 4,
+                width: 44.w,
+                height: 4.h,
                 decoration: BoxDecoration(
                   color: const Color(0x66FFFFFF),
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(999.r),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 18, 12, 12),
+                padding: EdgeInsets.fromLTRB(20.w, 18.h, 12.w, 12.h),
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
                         widget.title,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontFamily: AppTheme.buttonFontFamily,
+                        style:
+                            AppTheme.outfit(
+                              Theme.of(context).textTheme.titleMedium,
+                            ).copyWith(
                               color: Colors.white,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                             ),
                       ),
                     ),
@@ -147,7 +157,7 @@ class _AuthCountryPickerSheetState extends State<AuthCountryPickerSheet> {
               ),
               const Divider(height: 1, color: Color(0x24FFFFFF)),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 10.h),
                 child: TextField(
                   controller: _searchController,
                   onChanged: (_) => setState(() {}),
@@ -167,8 +177,8 @@ class _AuthCountryPickerSheetState extends State<AuthCountryPickerSheet> {
                       ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+              Padding(
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
                 child: Divider(height: 1, color: Color(0x24FFFFFF)),
               ),
               Expanded(
@@ -208,17 +218,17 @@ class _CountryResultList extends StatelessWidget {
           'No countries found',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: const Color(0xCCFFFFFF),
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w500,
           ),
         ),
       );
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 2, 16, 14),
+      padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 14.h),
       itemCount: countries.length,
       separatorBuilder: (context, index) {
-        return const SizedBox(height: 8);
+        return SizedBox(height: 8.h);
       },
       itemBuilder: (context, index) {
         final country = countries[index];
@@ -246,42 +256,50 @@ class _CountryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
+      type: MaterialType.transparency,
       color: Colors.transparent,
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
+      borderRadius: BorderRadius.circular(_countryPickerFieldRadius.r),
       child: InkWell(
-        borderRadius: BorderRadius.circular(_countryPickerFieldRadius),
+        borderRadius: BorderRadius.circular(_countryPickerFieldRadius.r),
         onTap: onPressed,
         child: Ink(
           decoration: appFormFieldBoxDecoration,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
             child: Row(
               children: [
                 AppCountryFlag(countryCode: country.countryCode),
                 if (showPhoneCode) ...[
-                  const SizedBox(width: 14),
+                  SizedBox(width: 14.w),
                   SizedBox(
-                    width: 54,
+                    width: 54.w,
                     child: Text(
                       '+${country.phoneCode}',
-                      style: const TextStyle(
-                        fontFamily: AppTheme.buttonFontFamily,
-                        color: Color(0xD9FFFFFF),
-                        fontWeight: FontWeight.w800,
+                      style: AppTheme.outfit(
+                        const TextStyle(
+                          color: Color(0xD9FFFFFF),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
                 ] else
-                  const SizedBox(width: 14),
+                  SizedBox(width: 14.w),
                 Expanded(
                   child: Text(
                     country.getTranslatedName(context) ?? country.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFamily: AppTheme.buttonFontFamily,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 16,
+                    style: AppTheme.outfit(
+                      TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16.sp,
+                      ),
                     ),
                   ),
                 ),
@@ -307,25 +325,23 @@ class AuthPhoneCodePrefix extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 8, right: 4),
+      padding: EdgeInsets.only(left: 8.w, right: 4.w),
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
           foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: EdgeInsets.symmetric(horizontal: 8.w),
           minimumSize: const Size(0, 0),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          textStyle: const TextStyle(
-            fontFamily: AppTheme.buttonFontFamily,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 0,
+          textStyle: AppTheme.outfit(
+            const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0),
           ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             AppCountryFlag(countryCode: country.countryCode),
-            const SizedBox(width: 6),
+            SizedBox(width: 6.w),
             Text('+${country.phoneCode}'),
           ],
         ),
@@ -334,4 +350,4 @@ class AuthPhoneCodePrefix extends StatelessWidget {
   }
 }
 
-const _countryPickerFieldRadius = 14.0;
+const _countryPickerFieldRadius = 24.0;

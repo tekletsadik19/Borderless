@@ -1,5 +1,6 @@
 import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum AppActionButtonVariant { primary, secondary }
 
@@ -32,15 +33,12 @@ class AppActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-      fontFamily: AppTheme.buttonFontFamily,
-      fontSize: 16,
-      fontWeight: FontWeight.w900,
-      letterSpacing: 0,
-    );
+    final textStyle = AppTheme.outfit(
+      Theme.of(context).textTheme.labelLarge,
+    ).copyWith(fontSize: 16.sp, fontWeight: FontWeight.w700, letterSpacing: 0);
 
     return SizedBox(
-      height: _buttonHeight,
+      height: _buttonHeight.h,
       width: double.infinity,
       child: switch (variant) {
         AppActionButtonVariant.primary => FilledButton(
@@ -49,7 +47,7 @@ class AppActionButton extends StatelessWidget {
             backgroundColor: AppTheme.cityBlue,
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(_borderRadius),
+              borderRadius: BorderRadius.circular(_borderRadius.r),
             ),
             textStyle: textStyle,
           ),
@@ -62,7 +60,7 @@ class AppActionButton extends StatelessWidget {
             side: const BorderSide(color: Color(0x4DFFFFFF)),
             backgroundColor: const Color(0x1FFFFFFF),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(_borderRadius),
+              borderRadius: BorderRadius.circular(_borderRadius.r),
             ),
             textStyle: textStyle,
           ),

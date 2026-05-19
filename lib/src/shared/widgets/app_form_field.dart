@@ -2,6 +2,7 @@ import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:country_flags/country_flags.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _fieldTextColor = Colors.white;
 const _fieldLabelColor = Color(0xCCFFFFFF);
@@ -33,23 +34,45 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      autofillHints: autofillHints,
-      obscureText: obscureText,
-      validator: validator,
-      cursorColor: _fieldTextColor,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-        fontFamily: AppTheme.buttonFontFamily,
-        color: _fieldTextColor,
-        fontWeight: FontWeight.w700,
-      ),
-      decoration: appFormFieldDecoration(
-        context,
-        label,
-      ).copyWith(prefixIcon: prefixIcon, suffixIcon: suffixIcon),
+    return FormField<String>(
+      validator: (value) => validator?.call(controller.text),
+      builder: (field) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: controller,
+              keyboardType: keyboardType,
+              textInputAction: textInputAction,
+              autofillHints: autofillHints,
+              obscureText: obscureText,
+              onChanged: (_) {
+                if (field.hasError) {
+                  field.validate();
+                }
+              },
+              cursorColor: _fieldTextColor,
+              style: AppTheme.outfit(
+                Theme.of(context).textTheme.bodyLarge,
+              ).copyWith(color: _fieldTextColor, fontWeight: FontWeight.w500),
+              decoration: appFormFieldDecoration(
+                context,
+                label,
+              ).copyWith(prefixIcon: prefixIcon, suffixIcon: suffixIcon),
+            ),
+            if (field.hasError) ...[
+              SizedBox(height: 6.h),
+              Padding(
+                padding: EdgeInsets.only(left: 18.w),
+                child: Text(
+                  field.errorText ?? '',
+                  style: appFormFieldErrorStyle,
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }
@@ -70,28 +93,32 @@ class AppCountryPickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.bodyLarge?.copyWith(
-      fontFamily: AppTheme.buttonFontFamily,
-      color: _fieldTextColor,
-      fontWeight: FontWeight.w700,
-    );
+    final textStyle = AppTheme.outfit(
+      Theme.of(context).textTheme.bodyLarge,
+    ).copyWith(color: _fieldTextColor, fontWeight: FontWeight.w500);
 
     return Semantics(
       button: true,
       label: label,
       child: Material(
+        type: MaterialType.transparency,
         color: Colors.transparent,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        clipBehavior: Clip.antiAlias,
+        borderRadius: BorderRadius.circular(_fieldRadius.r),
         child: InkWell(
-          borderRadius: BorderRadius.circular(_fieldRadius),
+          borderRadius: BorderRadius.circular(_fieldRadius.r),
           onTap: onPressed,
           child: Ink(
             decoration: appFormFieldBoxDecoration,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
+              padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 17.h),
               child: Row(
                 children: [
                   AppCountryFlag(countryCode: country.countryCode),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
                   Expanded(
                     child: Text(
                       showPhoneCode
@@ -102,7 +129,7 @@ class AppCountryPickerField extends StatelessWidget {
                       style: textStyle,
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: 12.w),
                   const Icon(
                     Icons.keyboard_arrow_down_rounded,
                     color: _fieldTextColor,
@@ -137,9 +164,9 @@ class AppCountryFlag extends StatelessWidget {
       child: CountryFlag.fromCountryCode(
         countryCode.toUpperCase(),
         theme: ImageTheme(
-          width: width,
-          height: height,
-          shape: RoundedRectangle(radius),
+          width: width.w,
+          height: height.h,
+          shape: RoundedRectangle(radius.r),
         ),
       ),
     );
@@ -151,39 +178,41 @@ const _fieldRadius = 24.0;
 BoxDecoration get appFormFieldBoxDecoration {
   return BoxDecoration(
     color: _fieldFillColor,
-    borderRadius: BorderRadius.circular(_fieldRadius),
+    borderRadius: BorderRadius.circular(_fieldRadius.r),
   );
 }
 
 InputDecoration appFormFieldDecoration(BuildContext context, String label) {
   final border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(_fieldRadius),
+    borderRadius: BorderRadius.circular(_fieldRadius.r),
     borderSide: BorderSide.none,
   );
 
   return InputDecoration(
     hintText: label,
-    hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-      fontFamily: AppTheme.buttonFontFamily,
-      color: _fieldLabelColor,
-      fontWeight: FontWeight.w700,
-    ),
+    hintStyle: AppTheme.outfit(
+      Theme.of(context).textTheme.bodyLarge,
+    ).copyWith(color: _fieldLabelColor, fontWeight: FontWeight.w500),
     floatingLabelBehavior: FloatingLabelBehavior.never,
     filled: true,
     fillColor: _fieldFillColor,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 17),
-    errorMaxLines: 2,
-    errorStyle: const TextStyle(
-      fontFamily: AppTheme.buttonFontFamily,
-      color: Color(0xFFFFD0D0),
-      fontSize: 12,
-      fontWeight: FontWeight.w700,
-      height: 1.2,
-    ),
+    contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 17.h),
+    errorStyle: const TextStyle(fontSize: 0, height: 0),
     border: border,
     enabledBorder: border,
     focusedBorder: border,
     errorBorder: border,
     focusedErrorBorder: border,
+  );
+}
+
+TextStyle get appFormFieldErrorStyle {
+  return AppTheme.outfit(
+    TextStyle(
+      color: const Color(0xFFFFD0D0),
+      fontSize: 12.sp,
+      fontWeight: FontWeight.w500,
+      height: 1.2,
+    ),
   );
 }

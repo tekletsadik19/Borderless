@@ -24,7 +24,7 @@ void main() {
     expect(find.text('Sign up'), findsOneWidget);
     expect(find.byIcon(Icons.login_rounded), findsNothing);
     expect(find.byIcon(Icons.person_add_alt_1_rounded), findsNothing);
-    expect(find.byTooltip('Change language'), findsOneWidget);
+    expect(find.byTooltip('Change language'), findsNothing);
   });
 
   testWidgets('opens signup page from auth options', (
@@ -68,5 +68,10 @@ void main() {
     expect(find.text('Email address'), findsNothing);
     expect(find.text('Country of residence'), findsNothing);
     expect(find.text('Password'), findsNothing);
+
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sign up'), findsOneWidget);
   });
 }
