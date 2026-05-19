@@ -1,3 +1,4 @@
+import 'package:borderless/src/features/splash/presentation/splash_screen.dart';
 import 'package:flutter/material.dart';
 
 class AppRouterOutlet extends StatelessWidget {
@@ -5,6 +6,6 @@ class AppRouterOutlet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: SizedBox.expand());
+    return const SplashScreen();
   }
 }
