@@ -30,6 +30,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  go_router: ^17.2.3
+  video_player: ^2.10.1
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +58,7 @@ flutter:
   assets:
     - assets/branding/app_icon.png
     - assets/branding/brand_mark.png
+    - assets/videos/background_video.mp4
 
   fonts:
     - family: Figtree
@@ -63,6 +66,9 @@ flutter:
         - asset: assets/fonts/figtree/Figtree-VariableFont_wght.ttf
         - asset: assets/fonts/figtree/Figtree-Italic-VariableFont_wght.ttf
           style: italic
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/outfit/Outfit-VariableFont_wght.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -1,0 +1,74 @@
+import 'package:borderless/src/app/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+
+enum AppActionButtonVariant { primary, secondary }
+
+class AppActionButton extends StatelessWidget {
+  const AppActionButton({
+    required this.label,
+    required this.onPressed,
+    this.variant = AppActionButtonVariant.primary,
+    super.key,
+  });
+
+  const AppActionButton.primary({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  }) : variant = AppActionButtonVariant.primary;
+
+  const AppActionButton.secondary({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  }) : variant = AppActionButtonVariant.secondary;
+
+  final String label;
+  final VoidCallback? onPressed;
+  final AppActionButtonVariant variant;
+
+  static const _buttonHeight = 56.0;
+  static const _borderRadius = 28.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
+      fontFamily: AppTheme.buttonFontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w800,
+      letterSpacing: 0,
+    );
+
+    return SizedBox(
+      height: _buttonHeight,
+      width: double.infinity,
+      child: switch (variant) {
+        AppActionButtonVariant.primary => FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppTheme.cityBlue,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(_borderRadius),
+            ),
+            textStyle: textStyle,
+          ),
+          child: Text(label),
+        ),
+        AppActionButtonVariant.secondary => OutlinedButton(
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Colors.white,
+            side: const BorderSide(color: Color(0x4DFFFFFF)),
+            backgroundColor: const Color(0x1FFFFFFF),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(_borderRadius),
+            ),
+            textStyle: textStyle,
+          ),
+          child: Text(label),
+        ),
+      },
+    );
+  }
+}

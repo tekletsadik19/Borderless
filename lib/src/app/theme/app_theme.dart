@@ -4,6 +4,7 @@ class AppTheme {
   const AppTheme._();
 
   static const fontFamily = 'Figtree';
+  static const buttonFontFamily = 'Outfit';
   static const cityBlue = Color(0xFF6CABDD);
 
   static ThemeData light() {

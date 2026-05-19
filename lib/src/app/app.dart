@@ -7,11 +7,11 @@ class BorderlessApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Borderless',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      home: const AppRouterOutlet(),
+      routerConfig: AppRouter.router,
     );
   }
 }
