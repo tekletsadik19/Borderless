@@ -28,8 +28,8 @@ class AppActionButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final AppActionButtonVariant variant;
 
-  static const _buttonHeight = 56.0;
-  static const _borderRadius = 28.0;
+  static const _buttonHeight = 50.0;
+  static const _borderRadius = 25.0;
 
   @override
   Widget build(BuildContext context) {

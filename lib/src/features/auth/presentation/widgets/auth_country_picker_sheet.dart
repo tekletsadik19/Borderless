@@ -113,7 +113,7 @@ class _AuthCountryPickerSheetState extends State<AuthCountryPickerSheet> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF3F8DBD), Color(0xFF2F77A8), Color(0xFF245F8A)],
+            colors: [Color(0xFF172A3A), Color(0xFF122030), Color(0xFF0D1B27)],
             stops: [0, 0.55, 1],
           ),
         ),
@@ -269,7 +269,7 @@ class _CountryRow extends StatelessWidget {
         child: Ink(
           decoration: appFormFieldBoxDecoration,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             child: Row(
               children: [
                 AppCountryFlag(countryCode: country.countryCode),

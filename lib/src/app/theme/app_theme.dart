@@ -17,6 +17,25 @@ class AppTheme {
       primaryTextTheme: GoogleFonts.figtreeTextTheme(
         baseTheme.primaryTextTheme,
       ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: Colors.white,
+        foregroundColor: const Color(0xFF223647),
+        elevation: 2,
+        shadowColor: const Color(0x1A000000),
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: false,
+        iconTheme: const IconThemeData(color: Color(0xFF223647)),
+        titleTextStyle: GoogleFonts.outfit(
+          textStyle: const TextStyle(
+            color: Color(0xFF172A3A),
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            height: 1,
+            letterSpacing: 0,
+          ),
+        ),
+      ),
     );
   }
 

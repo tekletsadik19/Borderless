@@ -1,5 +1,7 @@
 import 'package:borderless/src/app/theme/app_theme.dart';
+import 'package:borderless/src/features/auth/presentation/otp_screen.dart';
 import 'package:borderless/src/features/auth/presentation/widgets/auth_country_picker_sheet.dart';
+import 'package:borderless/src/features/auth/presentation/widgets/auth_date_picker_sheet.dart';
 import 'package:borderless/src/features/auth/presentation/widgets/auth_gradient_shell.dart';
 import 'package:borderless/src/shared/widgets/app_action_button.dart';
 import 'package:borderless/src/shared/widgets/app_form_field.dart';
@@ -8,12 +10,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({this.onBackPressed, this.onLoginPressed, super.key});
+  const SignUpScreen({
+    this.onBackPressed,
+    this.onLoginPressed,
+    this.onOtpRequested,
+    super.key,
+  });
 
   static const brandMarkAsset = 'assets/branding/brand_mark.png';
 
   final VoidCallback? onBackPressed;
   final VoidCallback? onLoginPressed;
+  final ValueChanged<AuthOtpArgs>? onOtpRequested;
 
   @override
   State<SignUpScreen> createState() => _SignUpScreenState();
@@ -25,7 +33,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
 
-  var _residenceCountry = Country.parse('US');
+  DateTime? _dateOfBirth;
+  Country? _residenceCountry;
   var _phoneCountry = Country.parse('US');
 
   @override
@@ -39,6 +48,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _submit() {
     final isFormValid = _formKey.currentState?.validate() ?? false;
     if (!isFormValid) {
+      return;
+    }
+
+    final phone = '+${_phoneCountry.phoneCode} ${_phoneController.text.trim()}';
+    final onOtpRequested = widget.onOtpRequested;
+    if (onOtpRequested != null) {
+      onOtpRequested(AuthOtpArgs(flow: AuthOtpFlow.signup, destination: phone));
       return;
     }
 
@@ -75,10 +91,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           nameController: _nameController,
                           emailController: _emailController,
                           phoneController: _phoneController,
+                          dateOfBirth: _dateOfBirth,
                           residenceCountry: _residenceCountry,
                           phoneCountry: _phoneCountry,
+                          onDateOfBirthPressed: _showBirthDatePicker,
                           onResidenceCountryPressed: () {
-                            _showCountryPicker(
+                            return _showCountryPicker(
                               title: 'Country of residence',
                               showPhoneCode: false,
                               onSelect: (country) {
@@ -138,6 +156,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
       onSelect: onSelect,
     );
   }
+
+  Future<DateTime?> _showBirthDatePicker() async {
+    final pickedDate = await showAuthDatePicker(
+      context: context,
+      selectedDate: _dateOfBirth,
+      firstDate: DateTime(1900),
+      lastDate: _latestAdultBirthDate(),
+    );
+    if (!mounted || pickedDate == null) {
+      return null;
+    }
+
+    setState(() {
+      _dateOfBirth = pickedDate;
+    });
+    return pickedDate;
+  }
 }
 
 class _SignUpForm extends StatelessWidget {
@@ -147,8 +182,10 @@ class _SignUpForm extends StatelessWidget {
     required this.nameController,
     required this.emailController,
     required this.phoneController,
+    required this.dateOfBirth,
     required this.residenceCountry,
     required this.phoneCountry,
+    required this.onDateOfBirthPressed,
     required this.onResidenceCountryPressed,
     required this.onPhoneCountryPressed,
     required this.onSubmit,
@@ -160,9 +197,11 @@ class _SignUpForm extends StatelessWidget {
   final TextEditingController nameController;
   final TextEditingController emailController;
   final TextEditingController phoneController;
-  final Country residenceCountry;
+  final DateTime? dateOfBirth;
+  final Country? residenceCountry;
   final Country phoneCountry;
-  final VoidCallback onResidenceCountryPressed;
+  final Future<DateTime?> Function() onDateOfBirthPressed;
+  final Future<void> Function() onResidenceCountryPressed;
   final VoidCallback onPhoneCountryPressed;
   final VoidCallback onSubmit;
   final VoidCallback onLoginPressed;
@@ -220,7 +259,7 @@ class _SignUpForm extends StatelessWidget {
                 return null;
               },
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 7.h),
             AppTextField(
               controller: emailController,
               label: 'Email address',
@@ -235,7 +274,7 @@ class _SignUpForm extends StatelessWidget {
                 return null;
               },
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 7.h),
             AppTextField(
               controller: phoneController,
               label: 'Phone number',
@@ -254,13 +293,34 @@ class _SignUpForm extends StatelessWidget {
                 return null;
               },
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: 7.h),
             AppCountryPickerField(
               country: residenceCountry,
               label: 'Country of residence',
               onPressed: onResidenceCountryPressed,
+              validator: (value) {
+                if (value == null) {
+                  return 'Select your country of residence';
+                }
+                return null;
+              },
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: 7.h),
+            AppDatePickerField(
+              value: dateOfBirth,
+              label: 'Date of birth',
+              onPressed: onDateOfBirthPressed,
+              validator: (value) {
+                if (value == null) {
+                  return 'Select your date of birth';
+                }
+                if (value.isAfter(_latestAdultBirthDate())) {
+                  return 'You must be at least 18';
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 16.h),
             AppActionButton.primary(
               label: 'Create account',
               onPressed: onSubmit,
@@ -327,4 +387,9 @@ class _PlainBackButton extends StatelessWidget {
       ),
     );
   }
+}
+
+DateTime _latestAdultBirthDate() {
+  final today = DateTime.now();
+  return DateTime(today.year - 18, today.month, today.day);
 }

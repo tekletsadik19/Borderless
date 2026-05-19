@@ -1,4 +1,5 @@
 import 'package:borderless/src/app/theme/app_theme.dart';
+import 'package:borderless/src/features/auth/presentation/otp_screen.dart';
 import 'package:borderless/src/features/auth/presentation/widgets/auth_country_picker_sheet.dart';
 import 'package:borderless/src/features/auth/presentation/widgets/auth_gradient_shell.dart';
 import 'package:borderless/src/shared/widgets/app_action_button.dart';
@@ -8,12 +9,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({this.onBackPressed, this.onSignUpPressed, super.key});
+  const LoginScreen({
+    this.onBackPressed,
+    this.onSignUpPressed,
+    this.onOtpRequested,
+    super.key,
+  });
 
   static const brandMarkAsset = 'assets/branding/brand_mark.png';
 
   final VoidCallback? onBackPressed;
   final VoidCallback? onSignUpPressed;
+  final ValueChanged<AuthOtpArgs>? onOtpRequested;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -34,6 +41,13 @@ class _LoginScreenState extends State<LoginScreen> {
   void _submit() {
     final isFormValid = _formKey.currentState?.validate() ?? false;
     if (!isFormValid) {
+      return;
+    }
+
+    final phone = '+${_phoneCountry.phoneCode} ${_phoneController.text.trim()}';
+    final onOtpRequested = widget.onOtpRequested;
+    if (onOtpRequested != null) {
+      onOtpRequested(AuthOtpArgs(flow: AuthOtpFlow.login, destination: phone));
       return;
     }
 
@@ -66,15 +80,15 @@ class _LoginScreenState extends State<LoginScreen> {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(24.w, 56.h, 24.w, 204.h),
+                  padding: EdgeInsets.fromLTRB(24.w, 96.h, 24.w, 80.h),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight > 260
-                          ? constraints.maxHeight - 260
+                      minHeight: constraints.maxHeight > 176
+                          ? constraints.maxHeight - 176
                           : 0,
                     ),
                     child: Align(
-                      alignment: Alignment.bottomCenter,
+                      alignment: Alignment.topCenter,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 440),
                         child: _LoginForm(
@@ -189,7 +203,7 @@ class _LoginForm extends StatelessWidget {
                 return null;
               },
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: 16.h),
             AppActionButton.primary(label: 'Continue', onPressed: onSubmit),
             SizedBox(height: 18.h),
             _SignUpPrompt(onPressed: onSignUpPressed),
