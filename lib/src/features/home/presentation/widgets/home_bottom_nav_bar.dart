@@ -3,7 +3,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:iconsax/iconsax.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
@@ -16,31 +16,11 @@ class HomeBottomNavBar extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = [
-    _HomeNavItem(
-      label: 'Home',
-      icon: HugeIcons.strokeRoundedHome01,
-      activeIcon: HugeIcons.strokeRoundedHome09,
-    ),
-    _HomeNavItem(
-      label: 'Wallet',
-      icon: HugeIcons.strokeRoundedWallet01,
-      activeIcon: HugeIcons.strokeRoundedWallet03,
-    ),
-    _HomeNavItem(
-      label: 'Send',
-      icon: HugeIcons.strokeRoundedSent,
-      activeIcon: HugeIcons.strokeRoundedSent02,
-    ),
-    _HomeNavItem(
-      label: 'Activity',
-      icon: HugeIcons.strokeRoundedTransactionHistory,
-      activeIcon: HugeIcons.strokeRoundedActivity03,
-    ),
-    _HomeNavItem(
-      label: 'Profile',
-      icon: HugeIcons.strokeRoundedUserCircle,
-      activeIcon: HugeIcons.strokeRoundedUser,
-    ),
+    _HomeNavItem(label: 'Home',     icon: Iconsax.home),
+    _HomeNavItem(label: 'Wallet',   icon: Iconsax.wallet),
+    _HomeNavItem(label: 'Send',     icon: Iconsax.arrow_swap),
+    _HomeNavItem(label: 'Activity', icon: Iconsax.receipt_item),
+    _HomeNavItem(label: 'Profile',  icon: Iconsax.profile_circle),
   ];
 
   @override
@@ -103,36 +83,37 @@ class _SlidingActivePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final slotWidth = constraints.maxWidth / items.length;
-        final left = slotWidth * selectedIndex;
-
-        return AnimatedPositioned(
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-          left: left,
-          top: 0,
-          bottom: 0,
-          width: slotWidth,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 2.w),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.86),
-                borderRadius: BorderRadius.circular(999.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF0E2638).withValues(alpha: 0.08),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
+    return Positioned.fill(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: selectedIndex.toDouble()),
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+        builder: (context, value, _) {
+          final fraction = 1.0 / items.length;
+          return Align(
+            alignment: Alignment(-1.0 + 2.0 * (value + 0.5) / items.length, 0.0),
+            child: FractionallySizedBox(
+              widthFactor: fraction,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 2.w),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.86),
+                    borderRadius: BorderRadius.circular(999.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF0E2638).withValues(alpha: 0.08),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
@@ -150,7 +131,7 @@ class _BottomNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const activeColor = Color(0xFF1C3142);
+    const activeColor = Color(0xFFFF6B2B);
     const inactiveColor = Color(0xFF8FA5B5);
 
     return Semantics(
@@ -170,12 +151,11 @@ class _BottomNavItem extends StatelessWidget {
                 duration: const Duration(milliseconds: 200),
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeOutCubic,
-                child: HugeIcon(
-                  icon: isSelected ? item.activeIcon : item.icon,
-                  key: ValueKey('${item.label}-$isSelected'),
+                child: Icon(
+                  item.icon,
+                  key: ValueKey(item.label),
                   size: isSelected ? 20.5.r : 19.r,
                   color: isSelected ? activeColor : inactiveColor,
-                  strokeWidth: isSelected ? 2.05 : 1.75,
                 ),
               ),
               SizedBox(height: 3.h),
@@ -206,13 +186,8 @@ class _BottomNavItem extends StatelessWidget {
 }
 
 class _HomeNavItem {
-  const _HomeNavItem({
-    required this.label,
-    required this.icon,
-    required this.activeIcon,
-  });
+  const _HomeNavItem({required this.label, required this.icon});
 
   final String label;
-  final List<List<dynamic>> icon;
-  final List<List<dynamic>> activeIcon;
+  final IconData icon;
 }

@@ -5,6 +5,7 @@ import 'package:borderless/src/features/home/presentation/widgets/home_hero_sect
 import 'package:borderless/src/features/home/presentation/widgets/products_grid.dart';
 import 'package:borderless/src/features/home/presentation/widgets/promo_carousel.dart';
 import 'package:borderless/src/features/home/presentation/widgets/transactions_section.dart';
+import 'package:borderless/src/features/payments/presentation/send_screen.dart';
 import 'package:borderless/src/features/profile/presentation/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: const [
                 _HomeTab(),
                 SizedBox.expand(),
-                SizedBox.expand(),
+                SendScreen(),
                 ActivityScreen(),
                 ProfileScreen(),
               ],

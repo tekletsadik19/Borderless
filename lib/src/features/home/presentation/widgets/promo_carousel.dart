@@ -4,21 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _fallbackPromos = <PromoCarouselItem>[
-  PromoCarouselItem(
-    title: 'Hold multiple currencies',
-    subtitle: 'Keep USD, EUR, and GBP balances in one wallet — no hidden fees.',
-    backgroundImage: AssetImage('assets/promos/promo_airport_lounge.jpg'),
-    imageAlignment: Alignment.center,
-    accentColor: Color(0xFF6CABDD),
-  ),
-  PromoCarouselItem(
-    title: 'Exchange at live rates',
-    subtitle:
-        'See the exact rate, fee, and expiry before you confirm any conversion.',
-    backgroundImage: AssetImage('assets/promos/promo-coffee.jpg'),
-    imageAlignment: Alignment.center,
-    accentColor: Color(0xFF8ED0B4),
-  ),
+ 
   PromoCarouselItem(
     eyebrow: 'Limits',
     title: 'Unlock higher limits',

@@ -38,6 +38,7 @@ dependencies:
   go_router: ^17.2.3
   video_player: ^2.10.1
   hugeicons: ^1.1.7
+  iconsax: ^0.0.8
 
 dev_dependencies:
   flutter_test:
