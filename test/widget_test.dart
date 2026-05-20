@@ -16,6 +16,25 @@ Future<void> pumpAuthTransition(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
+Future<void> openHomeAfterLogin(WidgetTester tester) async {
+  await pumpAuthOptions(tester);
+
+  await tester.ensureVisible(find.text('Log in'));
+  await tester.tap(find.text('Log in'));
+  await tester.pumpAndSettle();
+
+  await tester.enterText(find.byType(TextField), '5559876543');
+  await tester.tap(find.text('Continue'));
+  await pumpAuthTransition(tester);
+
+  await tester.enterText(
+    find.byKey(const ValueKey('otp-code-field')),
+    '123456',
+  );
+  await tester.tap(find.text('Verify'));
+  await pumpAuthTransition(tester);
+}
+
 Future<void> selectSignupDateOfBirth(WidgetTester tester) async {
   await tester.ensureVisible(find.text('Date of birth'));
   await tester.tap(find.text('Date of birth').first);
@@ -153,24 +172,27 @@ void main() {
   testWidgets('opens home page after login verification succeeds', (
     WidgetTester tester,
   ) async {
-    await pumpAuthOptions(tester);
-
-    await tester.ensureVisible(find.text('Log in'));
-    await tester.tap(find.text('Log in'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField), '5559876543');
-    await tester.tap(find.text('Continue'));
-    await pumpAuthTransition(tester);
-
-    await tester.enterText(
-      find.byKey(const ValueKey('otp-code-field')),
-      '123456',
-    );
-    await tester.tap(find.text('Verify'));
-    await pumpAuthTransition(tester);
+    await openHomeAfterLogin(tester);
 
     expect(find.byKey(const ValueKey('home-screen')), findsOneWidget);
     expect(find.text('Log in'), findsNothing);
+  });
+
+  testWidgets('opens wallet tab from home', (WidgetTester tester) async {
+    await openHomeAfterLogin(tester);
+
+    await tester.tap(find.text('Wallet').first);
+    await pumpAuthTransition(tester);
+
+    expect(find.text('Cards'), findsOneWidget);
+
+    final walletScrollView = find.byKey(const ValueKey('wallet-scroll-view'));
+    await tester.drag(walletScrollView, const Offset(0, -520));
+    await pumpAuthTransition(tester);
+    expect(find.text('Card controls'), findsOneWidget);
+
+    await tester.drag(walletScrollView, const Offset(0, -520));
+    await pumpAuthTransition(tester);
+    expect(find.text('Currency accounts'), findsOneWidget);
   });
 }

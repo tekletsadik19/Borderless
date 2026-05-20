@@ -48,11 +48,7 @@ class ActivityTransactionList extends StatelessWidget {
                 SizedBox(height: 4.h),
                 for (var i = 0; i < entry.value.length; i++) ...[
                   _ActivityTransactionRow(transaction: entry.value[i]),
-                  if (i != entry.value.length - 1)
-                    Padding(
-                      padding: EdgeInsets.only(left: 66.w, right: 14.w),
-                      child: const _BrokenDivider(),
-                    ),
+                  if (i != entry.value.length - 1) const _BrokenDivider(),
                 ],
                 SizedBox(height: 4.h),
               ],
@@ -112,9 +108,9 @@ class _ActivityTransactionRow extends StatelessWidget {
                   style: AppTheme.outfit(
                     TextStyle(
                       color: const Color(0xFF1C3142),
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w600,
-                      height: 1.15,
+                      fontSize: 13.2.sp,
+                      fontWeight: FontWeight.w500,
+                      height: 1,
                     ),
                   ),
                   maxLines: 1,

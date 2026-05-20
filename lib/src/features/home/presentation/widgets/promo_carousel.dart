@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _fallbackPromos = <PromoCarouselItem>[
- 
   PromoCarouselItem(
     eyebrow: 'Limits',
     title: 'Unlock higher limits',
@@ -73,12 +72,14 @@ class _PromoCarouselState extends State<PromoCarousel> {
     }
 
     final activeIndex = _page >= items.length ? items.length - 1 : _page;
+    final isWideViewport = MediaQuery.sizeOf(context).width >= 600;
+    final carouselHeight = isWideViewport ? 180.0 : 104.h;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          height: 96.h,
+          height: carouselHeight,
           child: PageView.builder(
             controller: _controller,
             clipBehavior: Clip.none,
@@ -222,32 +223,36 @@ class _PromoCopy extends StatelessWidget {
           ),
           SizedBox(height: 5.h),
         ],
-        Text(
-          item.title,
-          style: AppTheme.outfit(
-            TextStyle(
-              fontSize: 15.sp,
-              fontWeight: FontWeight.w600,
-              color: titleColor,
-              height: 1.18,
+        Flexible(
+          child: Text(
+            item.title,
+            style: AppTheme.outfit(
+              TextStyle(
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w600,
+                color: titleColor,
+                height: 1.18,
+              ),
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
         ),
         SizedBox(height: 3.h),
-        Text(
-          item.subtitle,
-          style: AppTheme.outfit(
-            TextStyle(
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w400,
-              color: subtitleColor,
-              height: 1.32,
+        Flexible(
+          child: Text(
+            item.subtitle,
+            style: AppTheme.outfit(
+              TextStyle(
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w400,
+                color: subtitleColor,
+                height: 1.32,
+              ),
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
         ),
       ],
     );
@@ -362,7 +367,7 @@ class _RewardBadge extends StatelessWidget {
         : const Color(0xFF5A7A90);
 
     return Container(
-      width: 54.r,
+      width: 54.w,
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: onImage
@@ -375,36 +380,39 @@ class _RewardBadge extends StatelessWidget {
               : accentColor.withValues(alpha: 0.16),
         ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            number,
-            style: AppTheme.outfit(
-              TextStyle(
-                fontSize: 17.sp,
-                fontWeight: FontWeight.w700,
-                color: foreground,
-                height: 1,
-              ),
-            ),
-          ),
-          if (unit != null) ...[
-            SizedBox(height: 4.h),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
             Text(
-              unit!,
+              number,
               style: AppTheme.outfit(
                 TextStyle(
-                  fontSize: 8.8.sp,
-                  fontWeight: FontWeight.w500,
-                  color: unitColor,
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w700,
+                  color: foreground,
                   height: 1,
                 ),
               ),
-              maxLines: 1,
             ),
+            if (unit != null) ...[
+              SizedBox(height: 4.h),
+              Text(
+                unit!,
+                style: AppTheme.outfit(
+                  TextStyle(
+                    fontSize: 8.8.sp,
+                    fontWeight: FontWeight.w500,
+                    color: unitColor,
+                    height: 1,
+                  ),
+                ),
+                maxLines: 1,
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

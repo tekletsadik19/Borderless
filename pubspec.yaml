@@ -65,6 +65,7 @@ flutter:
   assets:
     - assets/branding/app_icon.png
     - assets/branding/brand_mark.png
+    - assets/images/
     - assets/promos/
     - assets/fonts/figtree/
     - assets/fonts/outfit/

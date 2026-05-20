@@ -1,26 +1,26 @@
 import 'package:borderless/src/app/theme/app_theme.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:iconsax/iconsax.dart';
 
 class ProductsGrid extends StatelessWidget {
   const ProductsGrid({super.key});
 
   static const _features = <_Feature>[
-    _Feature('Request',   FluentIcons.arrow_circle_down_24_filled),
-    _Feature('Send',      FluentIcons.arrow_circle_up_24_filled),
-    _Feature('Exchange',  FluentIcons.arrow_swap_24_filled),
-    _Feature('Top Up',    FluentIcons.add_circle_24_filled),
-    _Feature('Mobile Top Up', FluentIcons.phone_add_24_filled),
-    _Feature('Statement', FluentIcons.document_bullet_list_24_filled),
-    _Feature('Limits',    FluentIcons.shield_24_filled),
-    _Feature('Help',      FluentIcons.question_circle_24_filled),
+    _Feature('Request', Iconsax.money_recive),
+    _Feature('Send', Iconsax.money_send),
+    _Feature('Exchange', Iconsax.convert),
+    _Feature('Top Up', Iconsax.wallet_add),
+    _Feature('Mobile Top Up', Iconsax.mobile),
+    _Feature('Statement', Iconsax.document_text),
+    _Feature('Limits', Iconsax.shield_tick),
+    _Feature('Help', Iconsax.message_question),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+      padding: EdgeInsets.fromLTRB(14.w, 14.h, 14.w, 10.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
@@ -29,24 +29,13 @@ class ProductsGrid extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Features',
-            style: AppTheme.outfit(
-              TextStyle(
-                color: const Color(0xFF8FA5B5),
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          SizedBox(height: 14.h),
           Row(
             children: _features
                 .take(4)
                 .map((f) => Expanded(child: _FeatureItem(feature: f)))
                 .toList(),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 14.h),
           Row(
             children: _features
                 .skip(4)
@@ -54,20 +43,7 @@ class ProductsGrid extends StatelessWidget {
                 .map((f) => Expanded(child: _FeatureItem(feature: f)))
                 .toList(),
           ),
-          SizedBox(height: 14.h),
-          Center(
-            child: Text(
-              'Show more',
-              style: AppTheme.outfit(
-                TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0xFF1C3142),
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 2.h),
+          SizedBox(height: 8.h),
         ],
       ),
     );
@@ -85,20 +61,20 @@ class _FeatureItem extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 54.r,
-          height: 54.r,
+          width: 46.r,
+          height: 46.r,
           decoration: BoxDecoration(
             color: AppTheme.softSurface,
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(12.r),
           ),
-          child: Icon(feature.icon, size: 24.r, color: const Color(0xFF1C3142)),
+          child: Icon(feature.icon, size: 20.r, color: const Color(0xFF1C3142)),
         ),
-        SizedBox(height: 6.h),
+        SizedBox(height: 4.h),
         Text(
           feature.label,
-          style: AppTheme.figtree(
+          style: AppTheme.outfit(
             TextStyle(
-              fontSize: 10.5.sp,
+              fontSize: 11.sp,
               fontWeight: FontWeight.w500,
               color: const Color(0xFF1C3142),
             ),

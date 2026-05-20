@@ -1,12 +1,17 @@
 import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:borderless/src/features/activity/presentation/activity_screen.dart';
 import 'package:borderless/src/features/home/presentation/widgets/home_bottom_nav_bar.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:borderless/src/features/home/presentation/widgets/home_hero_section.dart';
+import 'package:borderless/src/features/activity/presentation/activity_transaction.dart';
+import 'package:borderless/src/features/activity/presentation/widgets/activity_transaction_list.dart';
+import 'package:borderless/src/features/home/presentation/widgets/exchange_rates_section.dart';
 import 'package:borderless/src/features/home/presentation/widgets/products_grid.dart';
+import 'package:borderless/src/features/home/presentation/widgets/recent_recipients_section.dart';
 import 'package:borderless/src/features/home/presentation/widgets/promo_carousel.dart';
-import 'package:borderless/src/features/home/presentation/widgets/transactions_section.dart';
 import 'package:borderless/src/features/payments/presentation/send_screen.dart';
 import 'package:borderless/src/features/profile/presentation/profile_screen.dart';
+import 'package:borderless/src/features/wallet/presentation/wallet_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -36,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
               index: _selectedIndex,
               children: const [
                 _HomeTab(),
-                SizedBox.expand(),
+                WalletScreen(),
                 SendScreen(),
                 ActivityScreen(),
                 ProfileScreen(),
@@ -54,6 +59,29 @@ class _HomeScreenState extends State<HomeScreen> {
                 onSelected: (index) {
                   setState(() => _selectedIndex = index);
                 },
+              ),
+            ),
+          ),
+          Positioned(
+            right: 28.w,
+            bottom: 70.h,
+            child: SafeArea(
+              top: false,
+              child: GestureDetector(
+                onTap: () {},
+                child: Container(
+                  width: 52.r,
+                  height: 52.r,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: const Color(0xFF6CABDD),
+                  ),
+                  child: Icon(
+                    Iconsax.scan_barcode,
+                    size: 22.r,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ),
@@ -84,7 +112,23 @@ class _HomeTab extends StatelessWidget {
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
-            child: const TransactionsSection(),
+            child: const RecentRecipientsSection(),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+            child: ActivityTransactionList(
+              transactions: activityTransactions
+                  .where((t) => t.dateGroup == 'Today')
+                  .toList(),
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+            child: const ExchangeRatesSection(),
           ),
         ),
         SliverToBoxAdapter(child: SizedBox(height: 96.h)),

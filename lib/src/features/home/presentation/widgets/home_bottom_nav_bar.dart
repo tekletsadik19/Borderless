@@ -16,15 +16,17 @@ class HomeBottomNavBar extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _items = [
-    _HomeNavItem(label: 'Home',     icon: Iconsax.home),
-    _HomeNavItem(label: 'Wallet',   icon: Iconsax.wallet),
-    _HomeNavItem(label: 'Send',     icon: Iconsax.arrow_swap),
+    _HomeNavItem(label: 'Home', icon: Iconsax.home),
+    _HomeNavItem(label: 'Wallet', icon: Iconsax.wallet),
+    _HomeNavItem(label: 'Payment', icon: Iconsax.arrow_swap),
     _HomeNavItem(label: 'Activity', icon: Iconsax.receipt_item),
-    _HomeNavItem(label: 'Profile',  icon: Iconsax.profile_circle),
+    _HomeNavItem(label: 'Profile', icon: Iconsax.profile_circle),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final navHeight = 44.h.clamp(40.0, 46.0).toDouble();
+
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999.r),
@@ -45,7 +47,7 @@ class HomeBottomNavBar extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(6.r),
               child: SizedBox(
-                height: 44.h,
+                height: navHeight,
                 child: Stack(
                   children: [
                     _SlidingActivePill(
@@ -91,7 +93,10 @@ class _SlidingActivePill extends StatelessWidget {
         builder: (context, value, _) {
           final fraction = 1.0 / items.length;
           return Align(
-            alignment: Alignment(-1.0 + 2.0 * (value + 0.5) / items.length, 0.0),
+            alignment: Alignment(
+              -1.0 + 2.0 * (value + 0.5) / items.length,
+              0.0,
+            ),
             child: FractionallySizedBox(
               widthFactor: fraction,
               child: Padding(
@@ -131,8 +136,9 @@ class _BottomNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const activeColor = Color(0xFFFF6B2B);
+    const activeColor = Color(0xFF6CABDD);
     const inactiveColor = Color(0xFF8FA5B5);
+    final itemHeight = 44.h.clamp(40.0, 46.0).toDouble();
 
     return Semantics(
       button: true,
@@ -142,7 +148,7 @@ class _BottomNavItem extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onPressed,
         child: SizedBox(
-          height: 44.h,
+          height: itemHeight,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
@@ -158,7 +164,7 @@ class _BottomNavItem extends StatelessWidget {
                   color: isSelected ? activeColor : inactiveColor,
                 ),
               ),
-              SizedBox(height: 3.h),
+              SizedBox(height: 1.5.h),
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
                 curve: Curves.easeOutCubic,

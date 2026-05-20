@@ -2,7 +2,7 @@ import 'package:borderless/src/app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-enum AppActionButtonVariant { primary, secondary }
+enum AppActionButtonVariant { primary, secondary, surface }
 
 class AppActionButton extends StatelessWidget {
   const AppActionButton({
@@ -23,6 +23,12 @@ class AppActionButton extends StatelessWidget {
     required this.onPressed,
     super.key,
   }) : variant = AppActionButtonVariant.secondary;
+
+  const AppActionButton.surface({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  }) : variant = AppActionButtonVariant.surface;
 
   final String label;
   final VoidCallback? onPressed;
@@ -46,6 +52,18 @@ class AppActionButton extends StatelessWidget {
           style: FilledButton.styleFrom(
             backgroundColor: AppTheme.cityBlue,
             foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(_borderRadius.r),
+            ),
+            textStyle: textStyle,
+          ),
+          child: Text(label),
+        ),
+        AppActionButtonVariant.surface => FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppTheme.softSurface,
+            foregroundColor: const Color(0xFF1C3142),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(_borderRadius.r),
             ),

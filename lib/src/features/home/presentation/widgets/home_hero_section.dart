@@ -82,7 +82,25 @@ class _HomeAuroraBackgroundState extends State<HomeAuroraBackground>
           clipBehavior: widget.clipBehavior,
           children: [
             // ── Base ──────────────────────────────────
-            const Positioned.fill(child: ColoredBox(color: Color(0xFF0C1E30))),
+            const Positioned.fill(child: ColoredBox(color: Color(0xFF0D1820))),
+
+            // ── Dot-grid pattern ──────────────────────
+            Positioned.fill(child: CustomPaint(painter: _DotGridPainter())),
+            // Vignette to dissolve edges into base
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment.center,
+                    radius: 1.1,
+                    colors: [
+                      Colors.transparent,
+                      const Color(0xFF2E4A5F).withValues(alpha: 0.35),
+                    ],
+                  ),
+                ),
+              ),
+            ),
 
             // ── Aurora 1 — city blue, top-left ────────
             Positioned(
@@ -106,7 +124,7 @@ class _HomeAuroraBackgroundState extends State<HomeAuroraBackground>
               ),
             ),
 
-            // ── Aurora 3 — city blue, right ────────────
+            // ── Aurora 3 — city blue, right ───────────
             Positioned(
               top: 40 + math.sin(t * 0.8 + 2.0) * 20,
               right: -100 + math.cos(t * 0.6 + 1.0) * 24,
@@ -128,7 +146,7 @@ class _HomeAuroraBackgroundState extends State<HomeAuroraBackground>
               ),
             ),
 
-            // ── Aurora 5 — city blue, bottom-left ──────
+            // ── Aurora 5 — city blue, bottom-left ─────
             Positioned(
               bottom: -60 + math.sin(t * 1.1 + 4.0) * 16,
               left: 20 + math.cos(t * 0.8 + 3.0) * 20,
@@ -147,6 +165,28 @@ class _HomeAuroraBackgroundState extends State<HomeAuroraBackground>
       child: widget.child,
     );
   }
+}
+
+// ─── Dot-grid pattern ─────────────────────────
+
+class _DotGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    const spacing = 22.0;
+    const radius = 1.0;
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.08)
+      ..style = PaintingStyle.fill;
+
+    for (var x = spacing / 2; x < size.width; x += spacing) {
+      for (var y = spacing / 2; y < size.height; y += spacing) {
+        canvas.drawCircle(Offset(x, y), radius, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DotGridPainter old) => false;
 }
 
 // ─── Aurora glow helper ───────────────────────
@@ -193,8 +233,22 @@ class _BalanceSection extends StatefulWidget {
 
 class _BalanceSectionState extends State<_BalanceSection> {
   static const _wallets = [
-    _Wallet(currency: 'USD', symbol: '\$',  amount: '198',    cents: '.00', countryCode: 'US', name: 'US Dollar'),
-    _Wallet(currency: 'ETB', symbol: 'ብር', amount: '27,450', cents: '.00', countryCode: 'ET', name: 'Ethiopian Birr'),
+    _Wallet(
+      currency: 'USD',
+      symbol: '\$',
+      amount: '198',
+      cents: '.00',
+      countryCode: 'US',
+      name: 'US Dollar',
+    ),
+    _Wallet(
+      currency: 'ETB',
+      symbol: 'ብር',
+      amount: '27,450',
+      cents: '.00',
+      countryCode: 'ET',
+      name: 'Ethiopian Birr',
+    ),
   ];
 
   final _pageCtrl = PageController();
@@ -326,11 +380,7 @@ class _BalanceSectionState extends State<_BalanceSection> {
     }
     return CountryFlag.fromCountryCode(
       countryCode,
-      theme: ImageTheme(
-        width: size,
-        height: size,
-        shape: const Circle(),
-      ),
+      theme: ImageTheme(width: size, height: size, shape: const Circle()),
     );
   }
 }
@@ -373,38 +423,42 @@ class _WalletChipItem extends StatelessWidget {
           children: [
             flagBuilder(wallet.countryCode, 22.r),
             SizedBox(width: 8.w),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  wallet.currency,
-                  style: AppTheme.outfit(
-                    TextStyle(
-                      color: active
-                          ? const Color(0xFF6CABDD)
-                          : Colors.white.withValues(alpha: 0.75),
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.4,
-                      height: 1,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    wallet.currency,
+                    style: AppTheme.outfit(
+                      TextStyle(
+                        color: active
+                            ? const Color(0xFF6CABDD)
+                            : Colors.white.withValues(alpha: 0.75),
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                        height: 1,
+                      ),
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  wallet.name,
-                  style: AppTheme.figtree(
-                    TextStyle(
-                      color: Colors.white.withValues(alpha: 0.35),
-                      fontSize: 9.sp,
-                      height: 1,
+                  SizedBox(height: 2.h),
+                  Text(
+                    wallet.name,
+                    style: AppTheme.figtree(
+                      TextStyle(
+                        color: Colors.white.withValues(alpha: 0.35),
+                        fontSize: 9.sp,
+                        height: 1,
+                      ),
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
