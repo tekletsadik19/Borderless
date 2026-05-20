@@ -24,6 +24,7 @@ class ProductsGrid extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
+        boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,14 +88,10 @@ class _ProductItem extends StatelessWidget {
           width: 54.r,
           height: 54.r,
           decoration: BoxDecoration(
-            color: const Color(0xFFF2F4F7),
+            color: AppTheme.softSurface,
             borderRadius: BorderRadius.circular(14.r),
           ),
-          child: Icon(
-            product.icon,
-            size: 24.r,
-            color: const Color(0xFF1C3142),
-          ),
+          child: Icon(product.icon, size: 24.r, color: const Color(0xFF1C3142)),
         ),
         SizedBox(height: 6.h),
         Text(

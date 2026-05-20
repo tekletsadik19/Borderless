@@ -27,7 +27,7 @@ class ProfileAuroraHeader extends StatelessWidget {
                           TextStyle(
                             color: Colors.white,
                             fontSize: 22.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             height: 1.1,
                           ),
                         ),
@@ -47,12 +47,12 @@ class ProfileAuroraHeader extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Gebreyohannes',
+                              'Gebre Yohannes',
                               style: AppTheme.outfit(
                                 TextStyle(
                                   color: Colors.white,
                                   fontSize: 24.sp,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   height: 1.05,
                                 ),
                               ),
@@ -60,28 +60,7 @@ class ProfileAuroraHeader extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                             SizedBox(height: 7.h),
-                            Row(
-                              children: [
-                                const _VerifiedBadge(),
-                                SizedBox(width: 8.w),
-                                Expanded(
-                                  child: Text(
-                                    'borderless.me/gebre',
-                                    style: AppTheme.figtree(
-                                      TextStyle(
-                                        color: Colors.white.withValues(
-                                          alpha: 0.58,
-                                        ),
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
+                            Row(children: [const _VerifiedBadge()]),
                           ],
                         ),
                       ),
@@ -91,13 +70,19 @@ class ProfileAuroraHeader extends StatelessWidget {
                   Row(
                     children: const [
                       Expanded(
-                        child: _HeaderFact(label: 'Plan', value: 'Standard'),
+                        child: _HeaderFact(label: 'Account', value: 'Personal'),
                       ),
                       Expanded(
-                        child: _HeaderFact(label: 'Region', value: 'US'),
+                        child: _HeaderFact(
+                          label: 'Currency',
+                          value: 'USD + ETB',
+                        ),
                       ),
                       Expanded(
-                        child: _HeaderFact(label: 'Member ID', value: 'B-2841'),
+                        child: _HeaderFact(
+                          label: 'Customer ID',
+                          value: 'B-2841',
+                        ),
                       ),
                     ],
                   ),
@@ -116,33 +101,84 @@ class _AuroraAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 78.r,
-      height: 78.r,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.42),
-          width: 1.4,
-        ),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFB8DEFF), Color(0xFF6CABDD), Color(0xFF0C1E30)],
-        ),
-      ),
-      child: Center(
-        child: Text(
-          'G',
-          style: AppTheme.outfit(
-            TextStyle(
-              color: Colors.white,
-              fontSize: 32.sp,
-              fontWeight: FontWeight.w800,
-              height: 1,
+    return SizedBox(
+      width: 82.r,
+      height: 82.r,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFFEAF6FF),
+                    Color(0xFF8DC7F3),
+                    Color(0xFF254C69),
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.14),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
+          Positioned.fill(
+            child: Padding(
+              padding: EdgeInsets.all(3.r),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFF7FBFF),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.75),
+                    width: 1.2,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    'GY',
+                    style: AppTheme.outfit(
+                      TextStyle(
+                        color: const Color(0xFF1C3142),
+                        fontSize: 25.sp,
+                        fontWeight: FontWeight.w600,
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 1.r,
+            bottom: 1.r,
+            child: Container(
+              width: 24.r,
+              height: 24.r,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white,
+                border: Border.all(
+                  color: const Color(0xFF6CABDD).withValues(alpha: 0.22),
+                ),
+              ),
+              child: Icon(
+                FluentIcons.shield_checkmark_24_filled,
+                size: 14.r,
+                color: const Color(0xFF2B7FC1),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -170,12 +206,12 @@ class _VerifiedBadge extends StatelessWidget {
           ),
           SizedBox(width: 4.w),
           Text(
-            'Verified',
-            style: AppTheme.figtree(
+            'ID verified',
+            style: AppTheme.outfit(
               TextStyle(
                 color: Colors.white,
                 fontSize: 10.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 height: 1,
               ),
             ),
@@ -207,11 +243,11 @@ class _HeaderFact extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTheme.figtree(
+            style: AppTheme.outfit(
               TextStyle(
                 color: Colors.white.withValues(alpha: 0.45),
                 fontSize: 9.5.sp,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 height: 1,
               ),
             ),
@@ -223,7 +259,7 @@ class _HeaderFact extends StatelessWidget {
               TextStyle(
                 color: Colors.white,
                 fontSize: 13.sp,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 height: 1,
               ),
             ),

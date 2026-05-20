@@ -43,13 +43,7 @@ class _ActionPill extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999.r),
         color: Colors.white.withValues(alpha: 0.07),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

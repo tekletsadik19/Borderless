@@ -39,6 +39,7 @@ class TransactionsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
+        boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         children: [

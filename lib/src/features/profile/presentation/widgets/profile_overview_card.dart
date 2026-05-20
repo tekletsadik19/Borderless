@@ -13,6 +13,7 @@ class ProfileOverviewCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
+        boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         children: [
@@ -37,7 +38,7 @@ class ProfileOverviewCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
             decoration: BoxDecoration(
-              color: const Color(0xFFF2F4F7),
+              color: AppTheme.softSurface,
               borderRadius: BorderRadius.circular(16.r),
             ),
             child: Row(
@@ -62,18 +63,18 @@ class ProfileOverviewCard extends StatelessWidget {
                     children: [
                       Text(
                         'Account security',
-                        style: AppTheme.figtree(
+                        style: AppTheme.outfit(
                           TextStyle(
                             color: const Color(0xFF1C3142),
                             fontSize: 13.sp,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
                       SizedBox(height: 2.h),
                       Text(
                         'Passcode and biometrics enabled',
-                        style: AppTheme.figtree(
+                        style: AppTheme.outfit(
                           TextStyle(
                             color: const Color(0xFF5A7A90),
                             fontSize: 11.sp,
@@ -140,11 +141,11 @@ class _OverviewStatus extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: AppTheme.figtree(
+                    style: AppTheme.outfit(
                       TextStyle(
                         color: const Color(0xFF8FA5B5),
                         fontSize: 10.sp,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         height: 1,
                       ),
                     ),
@@ -154,11 +155,11 @@ class _OverviewStatus extends StatelessWidget {
                   SizedBox(height: 5.h),
                   Text(
                     value,
-                    style: AppTheme.figtree(
+                    style: AppTheme.outfit(
                       TextStyle(
                         color: const Color(0xFF1C3142),
                         fontSize: 12.5.sp,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         height: 1,
                       ),
                     ),

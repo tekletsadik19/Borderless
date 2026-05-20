@@ -1,3 +1,5 @@
+import 'package:borderless/src/app/theme/app_theme.dart';
+import 'package:borderless/src/features/activity/presentation/activity_screen.dart';
 import 'package:borderless/src/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:borderless/src/features/home/presentation/widgets/home_hero_section.dart';
 import 'package:borderless/src/features/home/presentation/widgets/products_grid.dart';
@@ -24,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       key: HomeScreen.screenKey,
       extendBody: true,
-      backgroundColor: const Color(0xFFF2F4F7),
+      backgroundColor: AppTheme.pageBackground,
       body: Stack(
         children: [
           const Positioned.fill(child: _HomeBackground()),
@@ -35,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 _HomeTab(),
                 SizedBox.expand(),
                 SizedBox.expand(),
-                SizedBox.expand(),
+                ActivityScreen(),
                 ProfileScreen(),
               ],
             ),
@@ -107,8 +109,8 @@ class _HeroWithPromoSection extends StatelessWidget {
                   stops: const [0, 0.74, 1],
                   colors: [
                     Colors.transparent,
-                    const Color(0xFFF2F4F7).withValues(alpha: 0.10),
-                    const Color(0xFFF2F4F7),
+                    AppTheme.pageBackground.withValues(alpha: 0.10),
+                    AppTheme.pageBackground,
                   ],
                 ),
               ),
@@ -138,6 +140,6 @@ class _HomeBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(color: Color(0xFFF2F4F7));
+    return const ColoredBox(color: AppTheme.pageBackground);
   }
 }

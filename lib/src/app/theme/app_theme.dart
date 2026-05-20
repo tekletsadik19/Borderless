@@ -5,6 +5,11 @@ class AppTheme {
   const AppTheme._();
 
   static const cityBlue = Color(0xFF6CABDD);
+  static const pageBackground = Color(0xFFFBFCFD);
+  static const softSurface = Color(0xFFF2F4F7);
+  static const cardShadow = <BoxShadow>[
+    BoxShadow(color: Color(0x061C3142), blurRadius: 10, offset: Offset(0, 4)),
+  ];
 
   static ThemeData light() {
     final baseTheme = ThemeData(
@@ -13,6 +18,7 @@ class AppTheme {
     );
 
     return baseTheme.copyWith(
+      scaffoldBackgroundColor: pageBackground,
       textTheme: GoogleFonts.figtreeTextTheme(baseTheme.textTheme),
       primaryTextTheme: GoogleFonts.figtreeTextTheme(
         baseTheme.primaryTextTheme,

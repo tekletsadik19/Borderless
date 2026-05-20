@@ -14,6 +14,7 @@ class ProfileMenuSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20.r),
+        boxShadow: AppTheme.cardShadow,
       ),
       child: Column(
         children: [
@@ -80,11 +81,11 @@ class _ProfileMenuRow extends StatelessWidget {
               children: [
                 Text(
                   item.title,
-                  style: AppTheme.figtree(
+                  style: AppTheme.outfit(
                     TextStyle(
                       color: titleColor,
                       fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       height: 1.1,
                     ),
                   ),
@@ -92,11 +93,11 @@ class _ProfileMenuRow extends StatelessWidget {
                 SizedBox(height: 3.h),
                 Text(
                   item.subtitle,
-                  style: AppTheme.figtree(
+                  style: AppTheme.outfit(
                     TextStyle(
                       color: const Color(0xFF8FA5B5),
                       fontSize: 11.sp,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w400,
                       height: 1.1,
                     ),
                   ),
