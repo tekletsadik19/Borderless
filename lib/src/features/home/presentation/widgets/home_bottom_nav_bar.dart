@@ -1,9 +1,9 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:borderless/src/app/theme/app_theme.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
@@ -18,28 +18,28 @@ class HomeBottomNavBar extends StatelessWidget {
   static const _items = [
     _HomeNavItem(
       label: 'Home',
-      icon: FluentIcons.home_24_regular,
-      activeIcon: FluentIcons.home_24_filled,
+      icon: HugeIcons.strokeRoundedHome01,
+      activeIcon: HugeIcons.strokeRoundedHome09,
     ),
     _HomeNavItem(
       label: 'Wallet',
-      icon: FluentIcons.wallet_24_regular,
-      activeIcon: FluentIcons.wallet_24_filled,
+      icon: HugeIcons.strokeRoundedWallet01,
+      activeIcon: HugeIcons.strokeRoundedWallet03,
     ),
     _HomeNavItem(
       label: 'Send',
-      icon: FluentIcons.send_24_regular,
-      activeIcon: FluentIcons.send_24_filled,
+      icon: HugeIcons.strokeRoundedSent,
+      activeIcon: HugeIcons.strokeRoundedSent02,
     ),
     _HomeNavItem(
       label: 'Activity',
-      icon: FluentIcons.history_24_regular,
-      activeIcon: FluentIcons.history_24_filled,
+      icon: HugeIcons.strokeRoundedTransactionHistory,
+      activeIcon: HugeIcons.strokeRoundedActivity03,
     ),
     _HomeNavItem(
       label: 'Profile',
-      icon: FluentIcons.person_24_regular,
-      activeIcon: FluentIcons.person_24_filled,
+      icon: HugeIcons.strokeRoundedUserCircle,
+      activeIcon: HugeIcons.strokeRoundedUser,
     ),
   ];
 
@@ -168,11 +168,14 @@ class _BottomNavItem extends StatelessWidget {
             children: [
               AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),
-                child: Icon(
-                  isSelected ? item.activeIcon : item.icon,
-                  key: ValueKey(isSelected),
-                  size: 20.r,
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeOutCubic,
+                child: HugeIcon(
+                  icon: isSelected ? item.activeIcon : item.icon,
+                  key: ValueKey('${item.label}-$isSelected'),
+                  size: isSelected ? 20.5.r : 19.r,
                   color: isSelected ? activeColor : inactiveColor,
+                  strokeWidth: isSelected ? 2.05 : 1.75,
                 ),
               ),
               SizedBox(height: 3.h),
@@ -210,6 +213,6 @@ class _HomeNavItem {
   });
 
   final String label;
-  final IconData icon;
-  final IconData activeIcon;
+  final List<List<dynamic>> icon;
+  final List<List<dynamic>> activeIcon;
 }

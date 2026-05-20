@@ -6,15 +6,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ProductsGrid extends StatelessWidget {
   const ProductsGrid({super.key});
 
-  static const _products = <_Product>[
-    _Product('Miles', FluentIcons.airplane_24_filled),
-    _Product('Stays', FluentIcons.beach_24_filled),
-    _Product('eSIM', FluentIcons.sim_24_filled),
-    _Product('Shops', FluentIcons.shopping_bag_24_filled),
-    _Product('Gift Cards', FluentIcons.gift_24_filled),
-    _Product('Lounges', FluentIcons.couch_24_filled),
-    _Product('Pocket', FluentIcons.sparkle_24_filled),
-    _Product('Fast Track', FluentIcons.chevron_right_24_filled),
+  static const _features = <_Feature>[
+    _Feature('Request',   FluentIcons.arrow_circle_down_24_filled),
+    _Feature('Send',      FluentIcons.arrow_circle_up_24_filled),
+    _Feature('Exchange',  FluentIcons.arrow_swap_24_filled),
+    _Feature('Top Up',    FluentIcons.add_circle_24_filled),
+    _Feature('Mobile Top Up', FluentIcons.phone_add_24_filled),
+    _Feature('Statement', FluentIcons.document_bullet_list_24_filled),
+    _Feature('Limits',    FluentIcons.shield_24_filled),
+    _Feature('Help',      FluentIcons.question_circle_24_filled),
   ];
 
   @override
@@ -30,38 +30,38 @@ class ProductsGrid extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Products',
-            style: AppTheme.figtree(
+            'Features',
+            style: AppTheme.outfit(
               TextStyle(
                 color: const Color(0xFF8FA5B5),
-                fontSize: 13.sp,
+                fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
           SizedBox(height: 14.h),
           Row(
-            children: _products
+            children: _features
                 .take(4)
-                .map((p) => Expanded(child: _ProductItem(product: p)))
+                .map((f) => Expanded(child: _FeatureItem(feature: f)))
                 .toList(),
           ),
           SizedBox(height: 16.h),
           Row(
-            children: _products
+            children: _features
                 .skip(4)
                 .take(4)
-                .map((p) => Expanded(child: _ProductItem(product: p)))
+                .map((f) => Expanded(child: _FeatureItem(feature: f)))
                 .toList(),
           ),
           SizedBox(height: 14.h),
           Center(
             child: Text(
               'Show more',
-              style: AppTheme.figtree(
+              style: AppTheme.outfit(
                 TextStyle(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w500,
                   color: const Color(0xFF1C3142),
                 ),
               ),
@@ -74,10 +74,10 @@ class ProductsGrid extends StatelessWidget {
   }
 }
 
-class _ProductItem extends StatelessWidget {
-  const _ProductItem({required this.product});
+class _FeatureItem extends StatelessWidget {
+  const _FeatureItem({required this.feature});
 
-  final _Product product;
+  final _Feature feature;
 
   @override
   Widget build(BuildContext context) {
@@ -91,11 +91,11 @@ class _ProductItem extends StatelessWidget {
             color: AppTheme.softSurface,
             borderRadius: BorderRadius.circular(14.r),
           ),
-          child: Icon(product.icon, size: 24.r, color: const Color(0xFF1C3142)),
+          child: Icon(feature.icon, size: 24.r, color: const Color(0xFF1C3142)),
         ),
         SizedBox(height: 6.h),
         Text(
-          product.label,
+          feature.label,
           style: AppTheme.figtree(
             TextStyle(
               fontSize: 10.5.sp,
@@ -112,8 +112,8 @@ class _ProductItem extends StatelessWidget {
   }
 }
 
-class _Product {
-  const _Product(this.label, this.icon);
+class _Feature {
+  const _Feature(this.label, this.icon);
 
   final String label;
   final IconData icon;
