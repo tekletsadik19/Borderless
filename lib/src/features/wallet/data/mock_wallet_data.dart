@@ -55,19 +55,6 @@ const walletCards = <WalletPaymentCard>[
     monthlyLimit: Money(currency: CurrencyCode('USD'), amountMinor: 200000),
     monthlySpent: Money(currency: CurrencyCode('USD'), amountMinor: 84230),
   ),
-  WalletPaymentCard(
-    id: 'card-physical-usd',
-    nickname: 'Travel Physical',
-    network: 'Mastercard',
-    type: WalletCardType.physical,
-    status: WalletCardStatus.pendingActivation,
-    linkedCurrency: CurrencyCode('USD'),
-    lastFour: '4481',
-    cardholderName: 'AMINA STONE',
-    expiryLabel: '11/29',
-    monthlyLimit: Money(currency: CurrencyCode('USD'), amountMinor: 350000),
-    monthlySpent: Money(currency: CurrencyCode('USD'), amountMinor: 126400),
-  ),
 ];
 
 const walletCardActivities = <WalletCardActivity>[
@@ -97,14 +84,5 @@ const walletCardActivities = <WalletCardActivity>[
     amount: Money(currency: CurrencyCode('USD'), amountMinor: -1840),
     status: WalletCardActivityStatus.approved,
     reference: 'AUT-2M41',
-  ),
-  WalletCardActivity(
-    cardId: 'card-physical-usd',
-    title: 'Card activation',
-    subtitle: 'Courier delivery pending',
-    timeLabel: 'May 19',
-    amount: Money(currency: CurrencyCode('USD'), amountMinor: 0),
-    status: WalletCardActivityStatus.pending,
-    reference: 'CRD-4P90',
   ),
 ];

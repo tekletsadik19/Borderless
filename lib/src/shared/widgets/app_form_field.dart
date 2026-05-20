@@ -10,6 +10,8 @@ const _fieldFillColor = Color(0x30FFFFFF);
 const _fieldHorizontalPadding = 18.0;
 const _fieldVerticalPadding = 13.0;
 
+enum AppFormFieldTone { dark, light }
+
 class AppTextField extends StatelessWidget {
   const AppTextField({
     required this.controller,
@@ -20,6 +22,7 @@ class AppTextField extends StatelessWidget {
     this.obscureText = false,
     this.prefixIcon,
     this.suffixIcon,
+    this.tone = AppFormFieldTone.dark,
     this.validator,
     super.key,
   });
@@ -32,10 +35,13 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final AppFormFieldTone tone;
   final FormFieldValidator<String>? validator;
 
   @override
   Widget build(BuildContext context) {
+    final colors = _colorsFor(tone);
+
     return FormField<String>(
       validator: (value) => validator?.call(controller.text),
       builder: (field) {
@@ -53,13 +59,14 @@ class AppTextField extends StatelessWidget {
                   field.validate();
                 }
               },
-              cursorColor: _fieldTextColor,
+              cursorColor: colors.text,
               style: AppTheme.outfit(
                 Theme.of(context).textTheme.bodyLarge,
-              ).copyWith(color: _fieldTextColor, fontWeight: FontWeight.w500),
+              ).copyWith(color: colors.text, fontWeight: FontWeight.w500),
               decoration: appFormFieldDecoration(
                 context,
                 label,
+                tone: tone,
               ).copyWith(prefixIcon: prefixIcon, suffixIcon: suffixIcon),
             ),
             if (field.hasError) ...[
@@ -68,7 +75,7 @@ class AppTextField extends StatelessWidget {
                 padding: EdgeInsets.only(left: 18.w),
                 child: Text(
                   field.errorText ?? '',
-                  style: appFormFieldErrorStyle,
+                  style: appFormFieldErrorStyle(tone: tone),
                 ),
               ),
             ],
@@ -85,6 +92,7 @@ class AppCountryPickerField extends StatelessWidget {
     required this.label,
     this.showPhoneCode = false,
     required this.onPressed,
+    this.tone = AppFormFieldTone.dark,
     this.validator,
     super.key,
   });
@@ -93,14 +101,16 @@ class AppCountryPickerField extends StatelessWidget {
   final String label;
   final bool showPhoneCode;
   final Future<void> Function() onPressed;
+  final AppFormFieldTone tone;
   final FormFieldValidator<Country?>? validator;
 
   @override
   Widget build(BuildContext context) {
     final selectedCountry = country;
+    final colors = _colorsFor(tone);
     final textStyle = AppTheme.outfit(Theme.of(context).textTheme.bodyLarge)
         .copyWith(
-          color: selectedCountry == null ? _fieldLabelColor : _fieldTextColor,
+          color: selectedCountry == null ? colors.label : colors.text,
           fontWeight: FontWeight.w500,
         );
 
@@ -133,7 +143,7 @@ class AppCountryPickerField extends StatelessWidget {
                     field.validate();
                   },
                   child: Ink(
-                    decoration: appFormFieldBoxDecoration,
+                    decoration: appFormFieldBoxDecoration(tone: tone),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: _fieldHorizontalPadding.w,
@@ -142,9 +152,9 @@ class AppCountryPickerField extends StatelessWidget {
                       child: Row(
                         children: [
                           if (selectedCountry == null)
-                            const Icon(
+                            Icon(
                               Icons.public_rounded,
-                              color: _fieldTextColor,
+                              color: colors.text,
                               size: 22,
                             )
                           else
@@ -165,9 +175,9 @@ class AppCountryPickerField extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 12.w),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down_rounded,
-                            color: _fieldTextColor,
+                            color: colors.text,
                           ),
                         ],
                       ),
@@ -182,7 +192,7 @@ class AppCountryPickerField extends StatelessWidget {
                 padding: EdgeInsets.only(left: 18.w),
                 child: Text(
                   field.errorText ?? '',
-                  style: appFormFieldErrorStyle,
+                  style: appFormFieldErrorStyle(tone: tone),
                 ),
               ),
             ],
@@ -198,6 +208,7 @@ class AppDatePickerField extends StatelessWidget {
     required this.value,
     required this.label,
     required this.onPressed,
+    this.tone = AppFormFieldTone.dark,
     this.validator,
     super.key,
   });
@@ -205,14 +216,16 @@ class AppDatePickerField extends StatelessWidget {
   final DateTime? value;
   final String label;
   final Future<DateTime?> Function() onPressed;
+  final AppFormFieldTone tone;
   final FormFieldValidator<DateTime>? validator;
 
   @override
   Widget build(BuildContext context) {
     final selectedValue = value;
+    final colors = _colorsFor(tone);
     final textStyle = AppTheme.outfit(Theme.of(context).textTheme.bodyLarge)
         .copyWith(
-          color: selectedValue == null ? _fieldLabelColor : _fieldTextColor,
+          color: selectedValue == null ? colors.label : colors.text,
           fontWeight: FontWeight.w500,
         );
 
@@ -251,7 +264,7 @@ class AppDatePickerField extends StatelessWidget {
                     }
                   },
                   child: Ink(
-                    decoration: appFormFieldBoxDecoration,
+                    decoration: appFormFieldBoxDecoration(tone: tone),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: _fieldHorizontalPadding.w,
@@ -259,10 +272,10 @@ class AppDatePickerField extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          const Icon(
-                            Icons.calendar_today_rounded,
-                            color: _fieldTextColor,
-                            size: 20,
+                          Icon(
+                            Icons.calendar_month_rounded,
+                            color: colors.text,
+                            size: 22,
                           ),
                           SizedBox(width: 12.w),
                           Expanded(
@@ -276,9 +289,9 @@ class AppDatePickerField extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 12.w),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down_rounded,
-                            color: _fieldTextColor,
+                            color: colors.text,
                           ),
                         ],
                       ),
@@ -293,7 +306,7 @@ class AppDatePickerField extends StatelessWidget {
                 padding: EdgeInsets.only(left: 18.w),
                 child: Text(
                   field.errorText ?? '',
-                  style: appFormFieldErrorStyle,
+                  style: appFormFieldErrorStyle(tone: tone),
                 ),
               ),
             ],
@@ -342,14 +355,23 @@ String _formattedDate(DateTime date) {
 
 const _fieldRadius = 24.0;
 
-BoxDecoration get appFormFieldBoxDecoration {
+BoxDecoration appFormFieldBoxDecoration({
+  AppFormFieldTone tone = AppFormFieldTone.dark,
+}) {
+  final colors = _colorsFor(tone);
+
   return BoxDecoration(
-    color: _fieldFillColor,
+    color: colors.fill,
     borderRadius: BorderRadius.circular(_fieldRadius.r),
   );
 }
 
-InputDecoration appFormFieldDecoration(BuildContext context, String label) {
+InputDecoration appFormFieldDecoration(
+  BuildContext context,
+  String label, {
+  AppFormFieldTone tone = AppFormFieldTone.dark,
+}) {
+  final colors = _colorsFor(tone);
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(_fieldRadius.r),
     borderSide: BorderSide.none,
@@ -359,10 +381,10 @@ InputDecoration appFormFieldDecoration(BuildContext context, String label) {
     hintText: label,
     hintStyle: AppTheme.outfit(
       Theme.of(context).textTheme.bodyLarge,
-    ).copyWith(color: _fieldLabelColor, fontWeight: FontWeight.w500),
+    ).copyWith(color: colors.label, fontWeight: FontWeight.w500),
     floatingLabelBehavior: FloatingLabelBehavior.never,
     filled: true,
-    fillColor: _fieldFillColor,
+    fillColor: colors.fill,
     contentPadding: EdgeInsets.symmetric(
       horizontal: _fieldHorizontalPadding.w,
       vertical: _fieldVerticalPadding.h,
@@ -376,13 +398,48 @@ InputDecoration appFormFieldDecoration(BuildContext context, String label) {
   );
 }
 
-TextStyle get appFormFieldErrorStyle {
+TextStyle appFormFieldErrorStyle({
+  AppFormFieldTone tone = AppFormFieldTone.dark,
+}) {
+  final colors = _colorsFor(tone);
+
   return AppTheme.outfit(
     TextStyle(
-      color: const Color(0xFFFFD0D0),
+      color: colors.error,
       fontSize: 12.sp,
       fontWeight: FontWeight.w500,
       height: 1.2,
     ),
   );
+}
+
+class _AppFormFieldColors {
+  const _AppFormFieldColors({
+    required this.text,
+    required this.label,
+    required this.fill,
+    required this.error,
+  });
+
+  final Color text;
+  final Color label;
+  final Color fill;
+  final Color error;
+}
+
+_AppFormFieldColors _colorsFor(AppFormFieldTone tone) {
+  return switch (tone) {
+    AppFormFieldTone.dark => const _AppFormFieldColors(
+      text: _fieldTextColor,
+      label: _fieldLabelColor,
+      fill: _fieldFillColor,
+      error: Color(0xFFFFD0D0),
+    ),
+    AppFormFieldTone.light => const _AppFormFieldColors(
+      text: Color(0xFF1C3142),
+      label: Color(0xFF8FA5B5),
+      fill: Color(0xFFEFF2F5),
+      error: Color(0xFFD04444),
+    ),
+  };
 }

@@ -142,7 +142,7 @@ class _HeroWithPromoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeAuroraBackground(
+    return HomePremiumBackground(
       child: Stack(
         children: [
           Positioned.fill(

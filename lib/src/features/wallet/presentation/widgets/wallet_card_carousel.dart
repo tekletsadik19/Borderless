@@ -64,7 +64,9 @@ class _WalletCardCarouselState extends State<WalletCardCarousel> {
               ),
               const Spacer(),
               Text(
-                '${widget.cards.length} cards',
+                widget.cards.length == 1
+                    ? '1 card'
+                    : '${widget.cards.length} cards',
                 style: AppTheme.outfit(
                   TextStyle(
                     color: const Color(0xFF7E97A9),
@@ -186,7 +188,7 @@ class _PaymentCardFace extends StatelessWidget {
               child: CustomPaint(
                 painter: isPhysical
                     ? _AxumPatternPainter(tileSize: Size(28.r, 34.r))
-                    : _LalibelaPatternPainter(tileSize: Size(20.r, 20.r)),
+                    : _LalibelaPatternPainter(tileSize: Size(36.r, 36.r)),
               ),
             ),
           ),
@@ -268,7 +270,6 @@ class _PaymentCardFace extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    _CardChip(theme: theme),
                     const Spacer(),
                     _CardStatusPill(label: _statusLabel(card.status)),
                   ],
@@ -406,7 +407,7 @@ class _AxumPatternPainter extends _CardPatternPainter {
 
 class _LalibelaPatternPainter extends _CardPatternPainter {
   const _LalibelaPatternPainter({required super.tileSize})
-    : super(opacity: 0.22);
+    : super(opacity: 0.07);
 
   @override
   void paintTile(Canvas canvas, Size tileSize) {
@@ -562,49 +563,7 @@ class _MastercardMark extends StatelessWidget {
   }
 }
 
-// ─── Chip and status ──────────────────────────
-
-class _CardChip extends StatelessWidget {
-  const _CardChip({required this.theme});
-
-  final _CardTheme theme;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 31.w,
-      height: 23.h,
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.82),
-        borderRadius: BorderRadius.circular(7.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 6.w,
-            top: 0,
-            bottom: 0,
-            child: Container(
-              width: 1,
-              color: Colors.white.withValues(alpha: 0.28),
-            ),
-          ),
-          Center(
-            child: Container(
-              width: 17.w,
-              height: 1.2.h,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.30),
-                borderRadius: BorderRadius.circular(999.r),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// ─── Card status ──────────────────────────────
 
 class _CardStatusPill extends StatelessWidget {
   const _CardStatusPill({required this.label});

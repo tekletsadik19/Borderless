@@ -184,8 +184,10 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final availableHeight = MediaQuery.sizeOf(context).height * 0.58;
-    final sheetHeight = math.min(430.h, math.max(360.h, availableHeight));
+    final mediaQuery = MediaQuery.of(context);
+    final availableHeight = mediaQuery.size.height * 0.68;
+    final sheetHeight = math.min(560.h, math.max(430.h, availableHeight));
+    final bottomPadding = mediaQuery.viewPadding.bottom;
 
     return ClipRRect(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
@@ -194,7 +196,7 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF172A3A), Color(0xFF122030), Color(0xFF0D1B27)],
+            colors: [Colors.white, Color(0xFFF7FAFC), Color(0xFFEFF4F8)],
             stops: [0, 0.55, 1],
           ),
         ),
@@ -202,17 +204,17 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
           height: sheetHeight,
           child: Column(
             children: [
-              SizedBox(height: 7.h),
+              SizedBox(height: 10.h),
               Container(
-                width: 42.w,
+                width: 44.w,
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: const Color(0x66FFFFFF),
+                  color: const Color(0x331C3142),
                   borderRadius: BorderRadius.circular(999.r),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.fromLTRB(20.w, 12.h, 10.w, 8.h),
+                padding: EdgeInsets.fromLTRB(20.w, 18.h, 10.w, 12.h),
                 child: Row(
                   children: [
                     Expanded(
@@ -222,14 +224,14 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
                             AppTheme.outfit(
                               Theme.of(context).textTheme.titleMedium,
                             ).copyWith(
-                              color: Colors.white,
+                              color: const Color(0xFF1C3142),
                               fontWeight: FontWeight.w700,
                             ),
                       ),
                     ),
                     IconButton(
                       tooltip: 'Close',
-                      color: Colors.white,
+                      color: const Color(0xFF1C3142),
                       constraints: BoxConstraints.tight(Size(40.r, 40.r)),
                       padding: EdgeInsets.zero,
                       style: IconButton.styleFrom(
@@ -241,9 +243,9 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
                   ],
                 ),
               ),
-              const Divider(height: 1, color: Color(0x24FFFFFF)),
+              const Divider(height: 1, color: Color(0x140E2638)),
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 6.h),
+                padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 8.h),
                 child: _BirthDatePartTabs(
                   activePart: _activePart,
                   selectedYear: _selectedYear,
@@ -279,17 +281,26 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
                   },
                 ),
               ),
-              const Divider(height: 1, color: Color(0x24FFFFFF)),
+              const Divider(height: 1, color: Color(0x140E2638)),
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  8.h,
+                  16.w,
+                  12.h + bottomPadding,
+                ),
                 child: Row(
                   children: [
                     Expanded(
                       child: TextButton(
                         onPressed: () => Navigator.of(context).pop(),
                         style: TextButton.styleFrom(
-                          foregroundColor: Colors.white,
+                          foregroundColor: const Color(0xFF5A7A90),
+                          backgroundColor: const Color(0xFFEFF2F5),
                           minimumSize: Size(0, 44.h),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(28.r),
+                          ),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           textStyle: AppTheme.outfit(
                             const TextStyle(
@@ -313,7 +324,7 @@ class _AuthDatePickerSheetState extends State<AuthDatePickerSheet> {
                           backgroundColor: AppTheme.cityBlue,
                           foregroundColor: Colors.white,
                           disabledBackgroundColor: const Color(0x336CABDD),
-                          disabledForegroundColor: const Color(0x80FFFFFF),
+                          disabledForegroundColor: const Color(0xFF8FA5B5),
                           minimumSize: Size(0, 44.h),
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -409,9 +420,15 @@ class _PartTabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = isActive
+        ? AppTheme.cityBlue
+        : isEnabled
+        ? const Color(0xFFEFF2F5)
+        : const Color(0xFFF5F7FA);
+
     return Material(
-      color: isActive ? AppTheme.cityBlue : const Color(0x24FFFFFF),
-      borderRadius: BorderRadius.circular(999.r),
+      color: backgroundColor,
+      shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: isEnabled ? onPressed : null,
@@ -424,7 +441,11 @@ class _PartTabButton extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTheme.outfit(
               TextStyle(
-                color: isEnabled ? Colors.white : const Color(0x80FFFFFF),
+                color: isActive
+                    ? Colors.white
+                    : isEnabled
+                    ? const Color(0xFF1C3142)
+                    : const Color(0xFF9AAEBC),
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w700,
                 height: 1,
@@ -558,14 +579,9 @@ class _PickerChoiceButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderSide = isSelected
-        ? BorderSide.none
-        : const BorderSide(color: Color(0x20FFFFFF));
-    final shape = isCircle
-        ? CircleBorder(side: borderSide)
-        : StadiumBorder(side: borderSide);
+    final shape = isCircle ? const CircleBorder() : const StadiumBorder();
     final button = Material(
-      color: isSelected ? AppTheme.cityBlue : const Color(0x10FFFFFF),
+      color: isSelected ? AppTheme.cityBlue : const Color(0xFFEFF2F5),
       shape: shape,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -577,7 +593,7 @@ class _PickerChoiceButton extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppTheme.outfit(
               TextStyle(
-                color: Colors.white,
+                color: isSelected ? Colors.white : const Color(0xFF1C3142),
                 fontSize: 16.sp,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                 height: 1,

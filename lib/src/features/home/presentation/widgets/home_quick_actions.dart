@@ -9,16 +9,17 @@ class HomeQuickActions extends StatelessWidget {
   const HomeQuickActions({super.key});
 
   static const _actions = <_Action>[
-    _Action('Send to Bank',  Iconsax.direct_send),
-    _Action('Load Wallet',   Iconsax.wallet_add),
-    _Action('Exchange',      Iconsax.convert),
-    _Action('Request',       Iconsax.money_recive),
+    _Action('Send to Bank', Iconsax.direct_send),
+    _Action('Load Wallet', Iconsax.wallet_add),
+    _Action('Exchange', Iconsax.convert),
+    _Action('Request', Iconsax.money_recive),
     _Action('Mobile Top Up', Iconsax.mobile),
   ];
 
   VoidCallback? _tapFor(String label, BuildContext context) {
     return switch (label) {
       'Send to Bank' => () => context.pushNamed(TransferRoutes.sendToBankName),
+      'Load Wallet' => () => context.pushNamed(TransferRoutes.loadWalletName),
       _ => null,
     };
   }
@@ -54,32 +55,32 @@ class _ActionPill extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(999.r),
-        color: Colors.white.withValues(alpha: 0.07),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            action.icon,
-            size: 14.r,
-            color: Colors.white.withValues(alpha: 0.8),
-          ),
-          SizedBox(width: 6.w),
-          Text(
-            action.label,
-            style: AppTheme.outfit(
-              TextStyle(
-                color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(999.r),
+          color: Colors.white.withValues(alpha: 0.07),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              action.icon,
+              size: 14.r,
+              color: Colors.white.withValues(alpha: 0.8),
+            ),
+            SizedBox(width: 6.w),
+            Text(
+              action.label,
+              style: AppTheme.outfit(
+                TextStyle(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }

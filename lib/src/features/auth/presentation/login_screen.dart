@@ -59,8 +59,9 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _showPhoneCountryPicker() {
     return showAuthCountryPicker(
       context: context,
-      title: 'Phone code',
+      title: 'Country code',
       showPhoneCode: true,
+      selectedCountryCode: _phoneCountry.countryCode,
       onSelect: (country) {
         setState(() {
           _phoneCountry = country;
@@ -74,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return AuthGradientShell(
+      isLight: true,
       child: Stack(
         children: [
           Positioned.fill(
@@ -112,6 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
             left: 8,
             child: _PlainBackButton(
               tooltip: 'Back',
+              color: const Color(0xFF1C3142),
               onPressed:
                   widget.onBackPressed ??
                   () {
@@ -156,21 +159,19 @@ class _LoginForm extends StatelessWidget {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: Transform.translate(
-                offset: const Offset(-8, 0),
-                child: Image.asset(
-                  LoginScreen.brandMarkAsset,
-                  width: 54.r,
-                  height: 54.r,
-                  fit: BoxFit.contain,
-                ),
+              child: Image.asset(
+                LoginScreen.brandMarkAsset,
+                width: 52.r,
+                height: 52.r,
+                fit: BoxFit.contain,
+                color: const Color(0xFF1C3142),
               ),
             ),
-            SizedBox(height: 18.h),
+            SizedBox(height: 32.h),
             Text(
               'Log in',
               style: AppTheme.outfit(textTheme.headlineMedium).copyWith(
-                color: Colors.white,
+                color: const Color(0xFF1C3142),
                 fontWeight: FontWeight.w700,
                 height: 1,
               ),
@@ -179,7 +180,7 @@ class _LoginForm extends StatelessWidget {
             Text(
               'Enter your phone number to continue securely.',
               style: AppTheme.outfit(textTheme.bodyLarge).copyWith(
-                color: const Color(0xD9FFFFFF),
+                color: const Color(0xFF5A7A90),
                 fontWeight: FontWeight.w400,
                 height: 1.25,
               ),
@@ -194,7 +195,9 @@ class _LoginForm extends StatelessWidget {
               prefixIcon: AuthPhoneCodePrefix(
                 country: phoneCountry,
                 onPressed: onPhoneCountryPressed,
+                foregroundColor: const Color(0xFF1C3142),
               ),
+              tone: AppFormFieldTone.light,
               validator: (value) {
                 final phone = (value ?? '').replaceAll(RegExp(r'\D'), '');
                 if (phone.length < 7) {
@@ -229,14 +232,14 @@ class _SignUpPrompt extends StatelessWidget {
           'Need an account?',
           style: AppTheme.outfit(Theme.of(context).textTheme.bodyMedium)
               .copyWith(
-                color: const Color(0xCCFFFFFF),
+                color: const Color(0xFF7E97A9),
                 fontWeight: FontWeight.w500,
               ),
         ),
         TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(
-            foregroundColor: Colors.white,
+            foregroundColor: AppTheme.cityBlue,
             textStyle: AppTheme.outfit(
               const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0),
             ),
@@ -249,10 +252,15 @@ class _SignUpPrompt extends StatelessWidget {
 }
 
 class _PlainBackButton extends StatelessWidget {
-  const _PlainBackButton({required this.tooltip, required this.onPressed});
+  const _PlainBackButton({
+    required this.tooltip,
+    required this.onPressed,
+    required this.color,
+  });
 
   final String tooltip;
   final VoidCallback onPressed;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -261,7 +269,7 @@ class _PlainBackButton extends StatelessWidget {
       height: 44.r,
       child: IconButton(
         tooltip: tooltip,
-        color: Colors.white,
+        color: color,
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: onPressed,
       ),

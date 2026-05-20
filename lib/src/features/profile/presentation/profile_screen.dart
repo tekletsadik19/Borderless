@@ -1,6 +1,5 @@
 import 'package:borderless/src/features/profile/presentation/widgets/profile_aurora_header.dart';
 import 'package:borderless/src/features/profile/presentation/widgets/profile_menu_section.dart';
-import 'package:borderless/src/features/profile/presentation/widgets/profile_overview_card.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,12 +15,6 @@ class ProfileScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
-            child: const ProfileOverviewCard(),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
             child: ProfileMenuSection(
               items: const [
                 ProfileMenuItemData(

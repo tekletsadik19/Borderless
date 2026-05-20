@@ -9,7 +9,7 @@ class ProfileAuroraHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeAuroraBackground(
+    return HomePremiumBackground(
       child: Stack(
         children: [
           SafeArea(
@@ -234,9 +234,7 @@ class _HeaderFact extends StatelessWidget {
       margin: EdgeInsets.only(right: 8.w),
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

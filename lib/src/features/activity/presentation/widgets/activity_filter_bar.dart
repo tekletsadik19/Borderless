@@ -115,7 +115,7 @@ class _ActivityFilterChipState extends State<_ActivityFilterChip> {
                 widget.filter.label,
                 style: AppTheme.outfit(
                   TextStyle(
-                    color: selected ? Colors.white : const Color(0xFF5A7A90),
+                    color: selected ? Colors.white : const Color(0xFF1C3142),
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w600,
                     height: 1,
@@ -145,17 +145,4 @@ IconData _filterIcon(ActivityFilter filter) {
   }
 }
 
-Color _filterColor(ActivityFilter filter) {
-  switch (filter) {
-    case ActivityFilter.all:
-      return const Color(0xFF5A7A90);
-    case ActivityFilter.income:
-      return const Color(0xFF0F8F70);
-    case ActivityFilter.outgoing:
-      return const Color(0xFFD04444);
-    case ActivityFilter.exchange:
-      return const Color(0xFF2B7FC1);
-    case ActivityFilter.pending:
-      return const Color(0xFFD18C2F);
-  }
-}
+Color _filterColor(ActivityFilter filter) => const Color(0xFF1C3142);

@@ -68,6 +68,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return AuthGradientShell(
+      isLight: true,
       child: Stack(
         children: [
           Positioned.fill(
@@ -99,6 +100,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             return _showCountryPicker(
                               title: 'Country of residence',
                               showPhoneCode: false,
+                              selectedCountryCode:
+                                  _residenceCountry?.countryCode,
                               onSelect: (country) {
                                 setState(() {
                                   _residenceCountry = country;
@@ -108,8 +111,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           },
                           onPhoneCountryPressed: () {
                             _showCountryPicker(
-                              title: 'Phone code',
+                              title: 'Country code',
                               showPhoneCode: true,
+                              selectedCountryCode: _phoneCountry.countryCode,
                               onSelect: (country) {
                                 setState(() {
                                   _phoneCountry = country;
@@ -132,6 +136,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             left: 8,
             child: _PlainBackButton(
               tooltip: 'Back',
+              color: const Color(0xFF1C3142),
               onPressed:
                   widget.onBackPressed ??
                   () {
@@ -147,12 +152,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Future<void> _showCountryPicker({
     required String title,
     required bool showPhoneCode,
+    String? selectedCountryCode,
     required ValueChanged<Country> onSelect,
   }) {
     return showAuthCountryPicker(
       context: context,
       title: title,
       showPhoneCode: showPhoneCode,
+      selectedCountryCode: selectedCountryCode,
       onSelect: onSelect,
     );
   }
@@ -218,21 +225,19 @@ class _SignUpForm extends StatelessWidget {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: Transform.translate(
-                offset: const Offset(-8, 0),
-                child: Image.asset(
-                  SignUpScreen.brandMarkAsset,
-                  width: 54.r,
-                  height: 54.r,
-                  fit: BoxFit.contain,
-                ),
+              child: Image.asset(
+                SignUpScreen.brandMarkAsset,
+                width: 52.r,
+                height: 52.r,
+                fit: BoxFit.contain,
+                color: const Color(0xFF1C3142),
               ),
             ),
-            SizedBox(height: 18.h),
+            SizedBox(height: 32.h),
             Text(
               'Create your account',
               style: AppTheme.outfit(textTheme.headlineMedium).copyWith(
-                color: Colors.white,
+                color: const Color(0xFF1C3142),
                 fontWeight: FontWeight.w800,
                 height: 1,
               ),
@@ -241,7 +246,7 @@ class _SignUpForm extends StatelessWidget {
             Text(
               'Start with the essentials. We will verify identity before you move money.',
               style: AppTheme.outfit(textTheme.bodyLarge).copyWith(
-                color: const Color(0xD9FFFFFF),
+                color: const Color(0xFF5A7A90),
                 fontWeight: FontWeight.w400,
                 height: 1.25,
               ),
@@ -250,6 +255,7 @@ class _SignUpForm extends StatelessWidget {
             AppTextField(
               controller: nameController,
               label: 'Full legal name',
+              tone: AppFormFieldTone.light,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.name],
               validator: (value) {
@@ -263,6 +269,7 @@ class _SignUpForm extends StatelessWidget {
             AppTextField(
               controller: emailController,
               label: 'Email address',
+              tone: AppFormFieldTone.light,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
@@ -278,12 +285,14 @@ class _SignUpForm extends StatelessWidget {
             AppTextField(
               controller: phoneController,
               label: 'Phone number',
+              tone: AppFormFieldTone.light,
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.telephoneNumber],
               prefixIcon: AuthPhoneCodePrefix(
                 country: phoneCountry,
                 onPressed: onPhoneCountryPressed,
+                foregroundColor: const Color(0xFF1C3142),
               ),
               validator: (value) {
                 final phone = (value ?? '').replaceAll(RegExp(r'\D'), '');
@@ -297,6 +306,7 @@ class _SignUpForm extends StatelessWidget {
             AppCountryPickerField(
               country: residenceCountry,
               label: 'Country of residence',
+              tone: AppFormFieldTone.light,
               onPressed: onResidenceCountryPressed,
               validator: (value) {
                 if (value == null) {
@@ -309,6 +319,7 @@ class _SignUpForm extends StatelessWidget {
             AppDatePickerField(
               value: dateOfBirth,
               label: 'Date of birth',
+              tone: AppFormFieldTone.light,
               onPressed: onDateOfBirthPressed,
               validator: (value) {
                 if (value == null) {
@@ -349,14 +360,14 @@ class _LoginPrompt extends StatelessWidget {
           'Already have an account?',
           style: AppTheme.outfit(Theme.of(context).textTheme.bodyMedium)
               .copyWith(
-                color: const Color(0xCCFFFFFF),
+                color: const Color(0xFF7E97A9),
                 fontWeight: FontWeight.w500,
               ),
         ),
         TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(
-            foregroundColor: Colors.white,
+            foregroundColor: AppTheme.cityBlue,
             textStyle: AppTheme.outfit(
               const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0),
             ),
@@ -369,10 +380,15 @@ class _LoginPrompt extends StatelessWidget {
 }
 
 class _PlainBackButton extends StatelessWidget {
-  const _PlainBackButton({required this.tooltip, required this.onPressed});
+  const _PlainBackButton({
+    required this.tooltip,
+    required this.onPressed,
+    required this.color,
+  });
 
   final String tooltip;
   final VoidCallback onPressed;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -381,7 +397,7 @@ class _PlainBackButton extends StatelessWidget {
       height: 44.r,
       child: IconButton(
         tooltip: tooltip,
-        color: Colors.white,
+        color: color,
         icon: const Icon(Icons.arrow_back_rounded),
         onPressed: onPressed,
       ),

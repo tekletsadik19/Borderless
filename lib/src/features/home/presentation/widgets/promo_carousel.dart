@@ -3,6 +3,17 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+const fxRewardPromo = PromoCarouselItem(
+  eyebrow: 'FX reward',
+  title: '10 ETB back on FX',
+  subtitle: 'Convert USD to ETB and get the reward after settlement.',
+  backgroundImage: AssetImage('assets/promos/promo-gift.jpg'),
+  imageAlignment: Alignment.centerRight,
+  accentColor: Color(0xFFE06C54),
+  badgeNumber: '10',
+  badgeUnit: 'ETB',
+);
+
 const _fallbackPromos = <PromoCarouselItem>[
   PromoCarouselItem(
     eyebrow: 'Limits',
@@ -19,16 +30,7 @@ const _fallbackPromos = <PromoCarouselItem>[
     showPattern: true,
     ctaLabel: 'Continue',
   ),
-  PromoCarouselItem(
-    eyebrow: 'FX reward',
-    title: '10 ETB back on FX',
-    subtitle: 'Convert USD to ETB and get the reward after settlement.',
-    backgroundImage: AssetImage('assets/promos/promo-gift.jpg'),
-    imageAlignment: Alignment.centerRight,
-    accentColor: Color(0xFFE06C54),
-    badgeNumber: '10',
-    badgeUnit: 'ETB',
-  ),
+  fxRewardPromo,
 ];
 
 class PromoCarousel extends StatefulWidget {
@@ -47,7 +49,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
   @override
   void initState() {
     super.initState();
-    _controller = PageController(viewportFraction: 0.97);
+    _controller = PageController(
+      viewportFraction: widget.items.length == 1 ? 1.0 : 0.97,
+    );
   }
 
   @override
@@ -97,7 +101,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
                   }
 
                   return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 2.w),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: items.length == 1 ? 0 : 2.w,
+                    ),
                     child: Transform.scale(
                       alignment: Alignment.center,
                       scale: scale,
@@ -110,12 +116,14 @@ class _PromoCarouselState extends State<PromoCarousel> {
             },
           ),
         ),
-        SizedBox(height: 7.h),
-        _PromoPager(
-          count: items.length,
-          activeIndex: activeIndex,
-          activeColor: items[activeIndex].accentColor,
-        ),
+        if (items.length > 1) ...[
+          SizedBox(height: 7.h),
+          _PromoPager(
+            count: items.length,
+            activeIndex: activeIndex,
+            activeColor: items[activeIndex].accentColor,
+          ),
+        ],
       ],
     );
   }
@@ -530,17 +538,6 @@ class PromoCarouselItem {
 class _DiagonalStripesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // Concentric arcs from top-right corner
-    final arcPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.09)
-      ..strokeWidth = 1.0
-      ..style = PaintingStyle.stroke;
-
-    final center = Offset(size.width * 1.08, -size.height * 0.4);
-    for (var i = 0; i < 6; i++) {
-      canvas.drawCircle(center, size.height * (0.65 + i * 0.42), arcPaint);
-    }
-
     // Soft sky-blue radial glow top-right
     final glowPaint = Paint()
       ..shader =

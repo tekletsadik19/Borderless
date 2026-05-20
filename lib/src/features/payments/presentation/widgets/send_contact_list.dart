@@ -112,7 +112,7 @@ class _SearchBar extends StatelessWidget {
       height: 44.h,
       padding: EdgeInsets.symmetric(horizontal: 13.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFFEFF2F5),
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(

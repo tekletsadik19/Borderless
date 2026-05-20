@@ -35,11 +35,125 @@ class HomeHeroSection extends StatelessWidget {
       return content;
     }
 
-    return HomeAuroraBackground(child: content);
+    return HomePremiumBackground(child: content);
   }
 }
 
-class HomeAuroraBackground extends StatefulWidget {
+class HomePremiumBackground extends StatelessWidget {
+  const HomePremiumBackground({
+    required this.child,
+    this.clipBehavior = Clip.hardEdge,
+    super.key,
+  });
+
+  final Widget child;
+  final Clip clipBehavior;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: clipBehavior,
+      children: [
+        // ── Base gradient ─────────────────────────
+        const Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF0E1B2A),
+                  Color(0xFF091420),
+                  Color(0xFF0C1824),
+                ],
+                stops: [0.0, 0.55, 1.0],
+              ),
+            ),
+          ),
+        ),
+
+        // ── Globe wireframe ───────────────────────
+        const Positioned.fill(
+          child: CustomPaint(painter: _GlobeWireframePainter()),
+        ),
+
+        // ── Grain texture ─────────────────────────
+        const Positioned.fill(
+          child: CustomPaint(painter: _GrainNoisePainter()),
+        ),
+
+        // ── Accent glow — top-left ────────────────
+        Positioned(
+          top: -140,
+          left: -100,
+          child: IgnorePointer(
+            child: Container(
+              width: 420,
+              height: 420,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    const Color(0xFF2E6FC0).withValues(alpha: 0.14),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // ── Bottom edge fade ──────────────────────
+        Positioned(
+          bottom: 0,
+          left: 0,
+          right: 0,
+          child: IgnorePointer(
+            child: Container(
+              height: 56,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    const Color(0xFF091420).withValues(alpha: 0.5),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // ── Bottom accent line ────────────────────
+        Positioned(
+          bottom: 0,
+          left: 0,
+          right: 0,
+          child: IgnorePointer(
+            child: Container(
+              height: 1,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.transparent,
+                    const Color(0xFF6CABDD).withValues(alpha: 0.25),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+
+        // ── Content ───────────────────────────────
+        child,
+      ],
+    );
+  }
+}
+
+class HomeAuroraBackground extends StatelessWidget {
   const HomeAuroraBackground({
     required this.child,
     this.clipBehavior = Clip.hardEdge,
@@ -50,176 +164,86 @@ class HomeAuroraBackground extends StatefulWidget {
   final Clip clipBehavior;
 
   @override
-  State<HomeAuroraBackground> createState() => _HomeAuroraBackgroundState();
-}
-
-class _HomeAuroraBackgroundState extends State<HomeAuroraBackground>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 10),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _ctrl,
-      builder: (context, child) {
-        final t = _ctrl.value * 2 * math.pi;
-        return Stack(
-          clipBehavior: widget.clipBehavior,
-          children: [
-            // ── Base ──────────────────────────────────
-            const Positioned.fill(child: ColoredBox(color: Color(0xFF0D1820))),
-
-            // ── Dot-grid pattern ──────────────────────
-            Positioned.fill(child: CustomPaint(painter: _DotGridPainter())),
-            // Vignette to dissolve edges into base
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment.center,
-                    radius: 1.1,
-                    colors: [
-                      Colors.transparent,
-                      const Color(0xFF2E4A5F).withValues(alpha: 0.35),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            // ── Aurora 1 — city blue, top-left ────────
-            Positioned(
-              top: -100 + math.sin(t) * 22,
-              left: -80 + math.cos(t * 0.7) * 28,
-              child: _GlowBlob(
-                color: const Color(0xFF6CABDD),
-                size: 360 + math.sin(t * 1.3) * 18,
-                opacity: 0.88,
-              ),
-            ),
-
-            // ── Aurora 2 — icy blue-white, centre ─────
-            Positioned(
-              top: 60 + math.sin(t * 0.75 + 1.5) * 24,
-              left: 40 + math.cos(t * 0.55 + 2.5) * 30,
-              child: _GlowBlob(
-                color: const Color(0xFFB8DEFF),
-                size: 300 + math.sin(t * 1.0 + 0.8) * 20,
-                opacity: 0.32,
-              ),
-            ),
-
-            // ── Aurora 3 — city blue, right ───────────
-            Positioned(
-              top: 40 + math.sin(t * 0.8 + 2.0) * 20,
-              right: -100 + math.cos(t * 0.6 + 1.0) * 24,
-              child: _GlowBlob(
-                color: const Color(0xFF6CABDD),
-                size: 400 + math.sin(t * 0.9 + 1.5) * 22,
-                opacity: 0.78,
-              ),
-            ),
-
-            // ── Aurora 4 — icy blue-white, bottom-right
-            Positioned(
-              bottom: -40 + math.sin(t * 1.1 + 4.0) * 16,
-              right: -20 + math.cos(t * 0.9 + 1.8) * 18,
-              child: _GlowBlob(
-                color: const Color(0xFFB8DEFF),
-                size: 230 + math.sin(t * 1.4 + 3.0) * 12,
-                opacity: 0.26,
-              ),
-            ),
-
-            // ── Aurora 5 — city blue, bottom-left ─────
-            Positioned(
-              bottom: -60 + math.sin(t * 1.1 + 4.0) * 16,
-              left: 20 + math.cos(t * 0.8 + 3.0) * 20,
-              child: _GlowBlob(
-                color: const Color(0xFF6CABDD),
-                size: 280 + math.sin(t * 1.2 + 2.0) * 14,
-                opacity: 0.70,
-              ),
-            ),
-
-            // ── Content ───────────────────────────────
-            child!,
-          ],
-        );
-      },
-      child: widget.child,
-    );
+    return HomePremiumBackground(clipBehavior: clipBehavior, child: child);
   }
 }
 
-// ─── Dot-grid pattern ─────────────────────────
+// ─── Globe wireframe ──────────────────────────
 
-class _DotGridPainter extends CustomPainter {
+class _GlobeWireframePainter extends CustomPainter {
+  const _GlobeWireframePainter();
+
   @override
   void paint(Canvas canvas, Size size) {
-    const spacing = 22.0;
-    const radius = 1.0;
     final paint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.08)
-      ..style = PaintingStyle.fill;
+      ..color = Colors.white.withValues(alpha: 0.055)
+      ..strokeWidth = 0.7
+      ..style = PaintingStyle.stroke;
 
-    for (var x = spacing / 2; x < size.width; x += spacing) {
-      for (var y = spacing / 2; y < size.height; y += spacing) {
-        canvas.drawCircle(Offset(x, y), radius, paint);
-      }
+    final cx = size.width * 0.85;
+    final cy = size.height * 0.38;
+    const R = 185.0;
+
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+
+    canvas.drawCircle(Offset(cx, cy), R, paint);
+
+    // Latitude lines
+    for (final latDeg in [-60.0, -30.0, 0.0, 30.0, 60.0]) {
+      final phi = latDeg * math.pi / 180;
+      final latY = cy + R * math.sin(phi);
+      final latRx = R * math.cos(phi);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx, latY),
+          width: latRx * 2,
+          height: latRx * 0.3,
+        ),
+        paint,
+      );
+    }
+
+    // Longitude lines
+    for (var lonDeg = 30.0; lonDeg < 180; lonDeg += 30) {
+      final semiH = R * math.sin(lonDeg * math.pi / 180);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx, cy),
+          width: semiH * 2,
+          height: R * 2,
+        ),
+        paint,
+      );
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_GlobeWireframePainter old) => false;
+}
+
+// ─── Grain noise texture ──────────────────────
+
+class _GrainNoisePainter extends CustomPainter {
+  const _GrainNoisePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rng = math.Random(42);
+    final paint = Paint()..style = PaintingStyle.fill;
+    for (var i = 0; i < 6000; i++) {
+      final x = rng.nextDouble() * size.width;
+      final y = rng.nextDouble() * size.height;
+      paint.color = Colors.white.withValues(alpha: rng.nextDouble() * 0.05);
+      canvas.drawRect(Rect.fromLTWH(x, y, 1.0, 1.0), paint);
     }
   }
 
   @override
-  bool shouldRepaint(_DotGridPainter old) => false;
-}
-
-// ─── Aurora glow helper ───────────────────────
-
-class _GlowBlob extends StatelessWidget {
-  const _GlowBlob({
-    required this.color,
-    required this.size,
-    required this.opacity,
-  });
-
-  final Color color;
-  final double size;
-  final double opacity;
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [
-              color.withValues(alpha: opacity),
-              color.withValues(alpha: 0.0),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  bool shouldRepaint(_GrainNoisePainter old) => false;
 }
 
 // ─── Balance section ──────────────────────────

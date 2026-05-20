@@ -83,8 +83,7 @@ class ExchangeRatesSection extends StatelessWidget {
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           child: _RateRow(entry: _rates[i]),
                         ),
-                        if (i < _rates.length - 1)
-                          _DashedSeparator(color: const Color(0xFFE1E8EF)),
+                        if (i < _rates.length - 1) const _RateDivider(),
                       ],
                     );
                   }),
@@ -128,8 +127,8 @@ class _RateRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 9.h),
       child: Row(
         children: [
-          _FlagBadge(countryCode: entry.fromCountry),
-          SizedBox(width: 10.w),
+          _FlagPair(fromCode: entry.fromCountry, toCode: entry.toCountry),
+          SizedBox(width: 11.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -235,22 +234,57 @@ class _RateRow extends StatelessWidget {
   }
 }
 
-// ─── Circular flag badge ──────────────────────
-
 class _FlagBadge extends StatelessWidget {
-  const _FlagBadge({required this.countryCode});
+  const _FlagBadge({required this.countryCode, required this.size});
 
   final String countryCode;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final size = 34.r;
     if (countryCode == 'EU') {
       return CustomPaint(size: Size(size, size), painter: _EuFlagPainter());
     }
     return CountryFlag.fromCountryCode(
       countryCode,
       theme: ImageTheme(width: size, height: size, shape: const Circle()),
+    );
+  }
+}
+
+class _FlagPair extends StatelessWidget {
+  const _FlagPair({required this.fromCode, required this.toCode});
+
+  final String fromCode;
+  final String toCode;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 54.r,
+      height: 36.r,
+      child: Stack(
+        children: [
+          Positioned(
+            right: 0,
+            child: _FlagBadge(countryCode: toCode, size: 34.r),
+          ),
+          Positioned(
+            left: 0,
+            child: Container(
+              width: 36.r,
+              height: 36.r,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: _FlagBadge(countryCode: fromCode, size: 34.r),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -317,48 +351,19 @@ class _EuFlagPainter extends CustomPainter {
   bool shouldRepaint(_EuFlagPainter old) => false;
 }
 
-// ─── Dashed separator ─────────────────────────
-
-class _DashedSeparator extends StatelessWidget {
-  const _DashedSeparator({required this.color});
-
-  final Color color;
+class _RateDivider extends StatelessWidget {
+  const _RateDivider();
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 1.h,
-      width: double.infinity,
-      child: CustomPaint(painter: _DashedPainter(color: color)),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: Color(0xFFEAF0F5)),
+        child: SizedBox(height: 1.h, width: double.infinity),
+      ),
     );
   }
-}
-
-class _DashedPainter extends CustomPainter {
-  const _DashedPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1
-      ..strokeCap = StrokeCap.round;
-
-    const dashWidth = 5.0;
-    const gapWidth = 5.0;
-    var x = 0.0;
-
-    while (x < size.width) {
-      final end = (x + dashWidth).clamp(0.0, size.width);
-      canvas.drawLine(Offset(x, 0), Offset(end, 0), paint);
-      x += dashWidth + gapWidth;
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedPainter old) => old.color != color;
 }
 
 // ─── Convert CTA ─────────────────────────────

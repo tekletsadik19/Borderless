@@ -41,7 +41,7 @@ class SendChatDetailScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
-                  child: _MessageThread(name: name),
+                  child: _MessageThread(name: name, handle: handle),
                 ),
               ),
             ],
@@ -211,9 +211,10 @@ class _Avatar extends StatelessWidget {
 }
 
 class _MessageThread extends StatelessWidget {
-  const _MessageThread({required this.name});
+  const _MessageThread({required this.name, required this.handle});
 
   final String name;
+  final String handle;
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +228,7 @@ class _MessageThread extends StatelessWidget {
           isMe: false,
         ),
         SizedBox(height: 8.h),
-        const _RequestBubble(),
+        _RequestBubble(handle: handle),
         SizedBox(height: 8.h),
         const _ChatBubble(
           text: 'Sure. I can send from my USD wallet.',
@@ -235,7 +236,7 @@ class _MessageThread extends StatelessWidget {
           isMe: true,
         ),
         SizedBox(height: 8.h),
-        const _TransferBubble(),
+        _TransferBubble(name: name),
         SizedBox(height: 8.h),
         _ChatBubble(
           text: 'Thanks, $name received it.',
@@ -340,7 +341,9 @@ class _ChatBubble extends StatelessWidget {
 }
 
 class _RequestBubble extends StatelessWidget {
-  const _RequestBubble();
+  const _RequestBubble({required this.handle});
+
+  final String handle;
 
   @override
   Widget build(BuildContext context) {
@@ -349,11 +352,12 @@ class _RequestBubble extends StatelessWidget {
       child: _MoneyBubble(
         label: 'Payment request',
         amount: '50.00 USD',
-        note: 'Borderless wallet · @handle',
+        note: 'Requested from $handle',
         statusLabel: 'Pending',
         statusColor: const Color(0xFFD4920A),
-        accentColor: const Color(0xFF1C3142),
-        icon: HugeIcons.strokeRoundedMoneyReceive01,
+        accentColor: const Color(0xFF5A7A90),
+        icon: HugeIcons.strokeRoundedArrowDown02,
+        time: '08:19',
         isMe: false,
       ),
     );
@@ -361,7 +365,9 @@ class _RequestBubble extends StatelessWidget {
 }
 
 class _TransferBubble extends StatelessWidget {
-  const _TransferBubble();
+  const _TransferBubble({required this.name});
+
+  final String name;
 
   @override
   Widget build(BuildContext context) {
@@ -373,8 +379,9 @@ class _TransferBubble extends StatelessWidget {
         note: 'Ref · BDL-2841',
         statusLabel: 'Completed',
         statusColor: const Color(0xFF0F8F70),
-        accentColor: const Color(0xFF0F8F70),
-        icon: HugeIcons.strokeRoundedMoneySend01,
+        accentColor: const Color(0xFF1A6BAD),
+        icon: HugeIcons.strokeRoundedSent,
+        time: '08:23',
         isMe: true,
       ),
     );
@@ -390,6 +397,7 @@ class _MoneyBubble extends StatelessWidget {
     required this.statusColor,
     required this.accentColor,
     required this.icon,
+    required this.time,
     required this.isMe,
   });
 
@@ -400,134 +408,170 @@ class _MoneyBubble extends StatelessWidget {
   final Color statusColor;
   final Color accentColor;
   final List<List<dynamic>> icon;
+  final String time;
   final bool isMe;
 
   @override
   Widget build(BuildContext context) {
+    final topLeft = Radius.circular(isMe ? 16.r : 5.r);
+    final topRight = Radius.circular(isMe ? 5.r : 16.r);
+    final bottomCorner = Radius.circular(16.r);
+    final borderRadius = BorderRadius.only(
+      topLeft: topLeft,
+      topRight: topRight,
+      bottomLeft: bottomCorner,
+      bottomRight: bottomCorner,
+    );
+
     return Container(
-      constraints: BoxConstraints(maxWidth: 256.w),
+      constraints: BoxConstraints(maxWidth: 304.w),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(isMe ? 16.r : 5.r),
-          topRight: Radius.circular(isMe ? 5.r : 16.r),
-          bottomLeft: Radius.circular(16.r),
-          bottomRight: Radius.circular(16.r),
-        ),
+        borderRadius: borderRadius,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0E2638).withValues(alpha: 0.07),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
+            color: const Color(0xFF0E2638).withValues(alpha: 0.025),
+            blurRadius: 5,
+            spreadRadius: -1,
+            offset: const Offset(0, 1),
           ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ── Gray header ──────────────────────────
-          Container(
-            decoration: BoxDecoration(
-              color: const Color(0xFFF4F7FA),
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(isMe ? 16.r : 5.r),
-                topRight: Radius.circular(isMe ? 5.r : 16.r),
+      child: ClipRRect(
+        borderRadius: borderRadius,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DecoratedBox(
+              decoration: const BoxDecoration(
+                color: Color(0xFFF7F8FA),
+              ),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(12.w, 9.h, 12.w, 8.h),
+                child: Row(
+                  children: [
+                    _MoneyIconBadge(icon: icon, accentColor: accentColor),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.outfit(
+                              TextStyle(
+                                color: const Color(0xFF1C3142),
+                                fontSize: 13.4.sp,
+                                fontWeight: FontWeight.w700,
+                                height: 1,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 5.h),
+                          Text(
+                            note,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTheme.figtree(
+                              TextStyle(
+                                color: const Color(0xFF7E97A9),
+                                fontSize: 10.5.sp,
+                                fontWeight: FontWeight.w500,
+                                height: 1,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 8.w),
+                    _MoneyStatusChip(
+                      label: statusLabel,
+                      color: statusColor,
+                    ),
+                  ],
+                ),
               ),
             ),
-            padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
-            child: Row(
-              children: [
-                Container(
-                  width: 34.r,
-                  height: 34.r,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8EDF2),
-                    borderRadius: BorderRadius.circular(10.r),
-                  ),
-                  child: HugeIcon(
-                    icon: icon,
-                    color: accentColor,
-                    size: 17.r,
-                    strokeWidth: 1.8,
-                  ),
-                ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        style: AppTheme.outfit(
-                          TextStyle(
-                            color: const Color(0xFF1C3142),
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            height: 1,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 3.h),
-                      Text(
-                        note,
-                        style: AppTheme.outfit(
-                          TextStyle(
-                            color: const Color(0xFF8FA5B5),
-                            fontSize: 9.5.sp,
-                            fontWeight: FontWeight.w400,
-                            height: 1,
-                          ),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            Padding(
+              padding: EdgeInsets.fromLTRB(12.w, 9.h, 12.w, 10.h),
+              child: _MoneyAmountPanel(
+                amount: amount,
+                time: time,
+                accentColor: accentColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MoneyIconBadge extends StatelessWidget {
+  const _MoneyIconBadge({required this.icon, required this.accentColor});
+
+  final List<List<dynamic>> icon;
+  final Color accentColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 22.r,
+      height: 22.r,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(6.r),
+      ),
+      child: Center(
+        child: HugeIcon(
+          icon: icon,
+          color: accentColor,
+          size: 11.r,
+          strokeWidth: 1.8,
+        ),
+      ),
+    );
+  }
+}
+
+class _MoneyStatusChip extends StatelessWidget {
+  const _MoneyStatusChip({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 5.h),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.11),
+        borderRadius: BorderRadius.circular(999.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 5.r,
+            height: 5.r,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
             ),
           ),
-
-          // ── White bottom: amount + status ────────
-          Padding(
-            padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 11.h),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  amount,
-                  style: AppTheme.outfit(
-                    TextStyle(
-                      color: const Color(0xFF1C3142),
-                      fontSize: 17.sp,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(999.r),
-                  ),
-                  child: Text(
-                    statusLabel,
-                    style: AppTheme.outfit(
-                      TextStyle(
-                        color: statusColor,
-                        fontSize: 9.5.sp,
-                        fontWeight: FontWeight.w600,
-                        height: 1,
-                      ),
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                  ),
-                ),
-              ],
+          SizedBox(width: 5.w),
+          Text(
+            label,
+            style: AppTheme.outfit(
+              TextStyle(
+                color: color,
+                fontSize: 9.5.sp,
+                fontWeight: FontWeight.w600,
+                height: 1,
+              ),
             ),
           ),
         ],
@@ -535,6 +579,79 @@ class _MoneyBubble extends StatelessWidget {
     );
   }
 }
+
+class _MoneyAmountPanel extends StatelessWidget {
+  const _MoneyAmountPanel({
+    required this.amount,
+    required this.time,
+    required this.accentColor,
+  });
+
+  final String amount;
+  final String time;
+  final Color accentColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(11.w, 8.h, 11.w, 8.h),
+      decoration: BoxDecoration(
+        color: accentColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(11.r),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Total',
+                  style: AppTheme.figtree(
+                    TextStyle(
+                      color: const Color(0xFF7E97A9),
+                      fontSize: 9.5.sp,
+                      fontWeight: FontWeight.w600,
+                      height: 1,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Text(
+                  amount,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTheme.outfit(
+                    TextStyle(
+                      color: accentColor,
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w800,
+                      height: 1,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            time,
+            style: AppTheme.figtree(
+              TextStyle(
+                color: const Color(0xFFB0C4D0),
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w500,
+                height: 1,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 
 class _ComposerSendButton extends StatelessWidget {
   const _ComposerSendButton({required this.enabled, required this.onTap});
@@ -670,6 +787,9 @@ class _MoneyActionButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: selected ? const Color(0xFF1C3142) : Colors.white,
         borderRadius: BorderRadius.circular(999.r),
+        border: selected
+            ? null
+            : Border.all(color: const Color(0xFFDCE8F0), width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -710,7 +830,6 @@ class _InstagramInputState extends State<_InstagramInput> {
   void initState() {
     super.initState();
     _controller.addListener(_syncDraftState);
-    _focusNode.addListener(_syncFocusState);
   }
 
   @override
@@ -718,9 +837,7 @@ class _InstagramInputState extends State<_InstagramInput> {
     _controller
       ..removeListener(_syncDraftState)
       ..dispose();
-    _focusNode
-      ..removeListener(_syncFocusState)
-      ..dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -730,7 +847,6 @@ class _InstagramInputState extends State<_InstagramInput> {
     setState(() => _hasText = hasText);
   }
 
-  void _syncFocusState() => setState(() {});
 
   void _sendDraft() {
     if (!_hasText) return;
@@ -740,8 +856,6 @@ class _InstagramInputState extends State<_InstagramInput> {
 
   @override
   Widget build(BuildContext context) {
-    final isFocused = _focusNode.hasFocus;
-
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
@@ -750,10 +864,7 @@ class _InstagramInputState extends State<_InstagramInput> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(999.r),
-        border: Border.all(
-          color: isFocused ? const Color(0xFFDCE8F0) : Colors.transparent,
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFDCE8F0), width: 1),
       ),
       child: Row(
         children: [

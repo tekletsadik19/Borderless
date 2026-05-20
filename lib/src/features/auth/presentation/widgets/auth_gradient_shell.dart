@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class AuthGradientShell extends StatelessWidget {
-  const AuthGradientShell({required this.child, super.key});
+  const AuthGradientShell({
+    required this.child,
+    this.isLight = false,
+    super.key,
+  });
 
   final Widget child;
+  final bool isLight;
 
   @override
   Widget build(BuildContext context) {
@@ -14,11 +19,15 @@ class AuthGradientShell extends StatelessWidget {
     return Theme(
       data: AppTheme.auth(theme),
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: isLight ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
         child: Scaffold(
+          backgroundColor: isLight ? Colors.white : null,
           body: Stack(
             children: [
-              const Positioned.fill(child: _AuthGradientBackground()),
+              if (isLight)
+                const Positioned.fill(child: ColoredBox(color: Colors.white))
+              else
+                const Positioned.fill(child: _AuthGradientBackground()),
               SafeArea(child: child),
             ],
           ),
